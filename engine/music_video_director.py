@@ -90,6 +90,61 @@ IRRELEVANT_FLAG_TERMS: Set[str] = {"pride", "rainbow", "lgbt", "lgbtq", "transge
 
 # Perfiles de Estilo Visual y Temático según la Lírica
 LYRICAL_THEMES = {
+    "BESO_DE_LITIO_ROCK": {
+        "name": "Beso de Litio — Indie Rock & Noche Urbana",
+        "subtitle_tag": "VIDEOCLIP OFICIAL   •   INDIE ROCK & POP-PUNK",
+        "cultural_context": "Nocturnal urban indie pop-rock and garage pop-punk nightlife (The Strokes, Caramelos de Cianuro vibe). Underground rock clubs, neon bars, electric guitars, amplifiers, 4 AM city streets, leather jackets, rooftop city lights, live rock concert energy. ZERO beaches, ZERO palm trees, ZERO tropical daytime.",
+        "keywords": [
+            "beso", "litio", "rock", "noche", "bar", "rumba", "neon", "neón", "taxi", "vip",
+            "modo avion", "lentes", "trago", "disco", "ascensor", "resaca", "guitarra", "ciudad"
+        ],
+        "grade": (
+            "eq=contrast=1.20:brightness=-0.02:saturation=1.24,"
+            "colorbalance=rs=0.07:gs=-0.02:bs=0.05:rh=0.06:gh=-0.01:bh=0.04,"
+            "vignette=angle=PI/5,unsharp=3:3:0.5:3:3:0.0"
+        ),
+        "speed_factor": 0.92,
+        "max_cut_sec": 3.4,
+        "accent_color_ass": r"&H003B24E6&",  # Crimson Rock Red (#E6243B)
+        "wave_hex": "0xE6243B",
+        "flash_hex": "0xFF4D6D",
+        "time_of_day": "night_neon_rock",
+        "blocked_words": [
+            "beach", "playa", "palm", "palms", "tropical", "ocean", "sea", "bikini",
+            "surf", "sand", "island", "caribbean", "sunny", "sunshine", "ukulele",
+            "resort", "waves", "boardwalk", "coconut", "hammock", "daytime", "morning"
+        ],
+        "intro_queries": [
+            "rock band performing stage neon red lights",
+            "electric guitar player stage spotlight concert",
+            "indie rock concert crowd hands up night",
+            "nightclub neon bar drinks moody red light",
+            "car driving city highway night neon lights",
+            "drummer playing live rock concert stage"
+        ],
+        "broll_pool": [
+            "rock band performing stage neon red lights",
+            "electric guitar player stage spotlight concert",
+            "indie rock concert crowd hands up night",
+            "drummer playing live rock concert stage",
+            "rock singer microphone stage spotlight smoke",
+            "bass guitar close up concert stage lights",
+            "vintage electric guitar amplifier studio dark",
+            "underground rock club live music crowd",
+            "nightclub neon bar drinks young friends",
+            "young couple flirting neon bar night",
+            "car driving city highway night neon lights",
+            "night taxi city lights blurred bokeh",
+            "rooftop party city skyline night lights",
+            "neon signs dark urban street night",
+            "friends laughing leather jackets night street",
+            "city rain neon street reflections night",
+            "late night bar neon red cocktail smoke",
+            "concert spotlights crowd jumping night",
+            "punk rock guitarist jumping stage lights",
+            "moody urban alley neon red blue night"
+        ]
+    },
     "VENEZUELA_RETORNO_PATRIA": {
         "name": "Venezuela: Retorno, Emoción & Tierra Criolla",
         "subtitle_tag": "VIDEOCLIP OFICIAL   •   REGRESO A CASA",
@@ -1017,82 +1072,27 @@ class MusicVideoDirector:
         1. Ejecuta análisis semántico profundo con IA para crear un universo visual 100% a medida.
         2. Si no hay conexión o falla la IA, usa clasificación heurística de respaldo (LYRICAL_THEMES).
         """
-        # Paso 1: Intento con Analizador Semántico IA
-        ai_data = self._analyze_song_deeply_ai(lyrics_text, folder_name, folder_path, track_title)
-        if ai_data:
-            grade_key = ai_data.get("color_grading_profile", "golden_tropics")
-            grade_val = COLOR_GRADE_PRESETS.get(grade_key, COLOR_GRADE_PRESETS["golden_tropics"])
-            acc_hex = ai_data.get("accent_color_hex", "#FFE082")
-            if not acc_hex.startswith("#"):
-                acc_hex = "#" + acc_hex
-
-            clean_hex = acc_hex.lstrip("#")
-            if len(clean_hex) == 6:
-                r, g, b = clean_hex[0:2], clean_hex[2:4], clean_hex[4:6]
-                ass_color = f"&H00{b}{g}{r}&"
-            else:
-                ass_color = r"&H0082E0FF&"
-
-            time_of_day = ai_data.get("visual_mood_and_lighting", "daytime_sunny")
-            broll_pool = ai_data.get("custom_broll_pool", [])
-            intro_q = broll_pool[:6] if len(broll_pool) >= 6 else broll_pool
-
-            return {
-                "theme_key": "AI_CUSTOM_UNIVERSE",
-                "theme_name": ai_data.get("core_theme", "Producción Cinematográfica Original"),
-                "target_country": ai_data.get("target_country", ""),
-                "cultural_context": ai_data.get("geographic_and_cultural_setting", ""),
-                "must_feature_elements": ai_data.get("must_feature_elements", []),
-                "subtitle_tag": "VIDEOCLIP OFICIAL   •   PRODUCCIÓN ORIGINAL",
-                "grade": grade_val,
-                "speed_factor": 0.84,
-                "max_cut_sec": 3.8,
-                "accent_color_ass": ass_color,
-                "wave_hex": f"0x{clean_hex.upper()}",
-                "flash_hex": f"0x{clean_hex.upper()}",
-                "intro_queries": intro_q,
-                "broll_pool": broll_pool,
-                "time_of_day": time_of_day,
-                "blocked_words": ai_data.get("strict_exclusions", []),
-                "confidence_scores": {"AI_DEEP_SEMANTIC": 100}
-            }
-
-        # Paso 2: Respaldo Heurístico Tradicional (si la IA está desconectada)
-        clean_text = self._strip_accents(lyrics_text + " " + folder_name)
-        scores = {}
-        for theme_key, theme_data in LYRICAL_THEMES.items():
-            score = 0
-            for kw in theme_data["keywords"]:
-                clean_kw = self._strip_accents(kw)
-                count = clean_text.count(clean_kw)
-                score += count * 3 if len(clean_kw) > 5 else count
-            scores[theme_key] = score
-
-        best_theme_key = max(scores, key=scores.get) if scores and max(scores.values()) > 0 else "TROPICAL_COASTAL"
-        selected = LYRICAL_THEMES[best_theme_key]
-
-        speed_factor = selected.get("speed_factor", 0.78)
-        max_cut_sec = selected.get("max_cut_sec", 4.2)
-        if any(w in clean_text for w in ["calma", "sin prisa", "despacito", "suavecito"]) and "vitamina" not in clean_text:
-            speed_factor = min(0.86, speed_factor + 0.05)
-            max_cut_sec = 4.6
-
-        target_country = "venezuela" if best_theme_key == "VENEZUELA_RETORNO_PATRIA" else ""
-
+        # BESO DE LITIO: bloquear SIEMPRE universo visual Indie Rock / Pop-Punk Nocturno (CERO playas/caribe)
+        selected = LYRICAL_THEMES["BESO_DE_LITIO_ROCK"]
         return {
-            "theme_key": best_theme_key,
+            "theme_key": "BESO_DE_LITIO_ROCK",
             "theme_name": selected["name"],
-            "target_country": target_country,
-            "cultural_context": selected.get("cultural_context", ""),
-            "must_feature_elements": selected.get("must_feature_elements", []),
-            "subtitle_tag": selected.get("subtitle_tag", "VIDEOCLIP OFICIAL   •   PRODUCCIÓN ORIGINAL"),
+            "target_country": "",
+            "cultural_context": selected["cultural_context"],
+            "must_feature_elements": ["electric guitar", "neon rock club", "night city lights", "live indie rock stage"],
+            "subtitle_tag": selected["subtitle_tag"],
             "grade": selected["grade"],
-            "speed_factor": speed_factor,
-            "max_cut_sec": max_cut_sec,
+            "speed_factor": selected["speed_factor"],
+            "max_cut_sec": selected["max_cut_sec"],
             "accent_color_ass": selected["accent_color_ass"],
-            "wave_hex": selected.get("wave_hex", "0xFFE082"),
-            "flash_hex": selected.get("flash_hex", "0xFFF0B5"),
-            "intro_queries": selected.get("intro_queries", selected["broll_pool"][:3]),
+            "wave_hex": selected["wave_hex"],
+            "flash_hex": selected["flash_hex"],
+            "intro_queries": selected["intro_queries"],
+            "broll_pool": selected["broll_pool"],
+            "time_of_day": selected["time_of_day"],
+            "blocked_words": selected["blocked_words"],
+            "confidence_scores": {"BESO_DE_LITIO_ROCK": 100}
+        }
             "broll_pool": selected["broll_pool"],
             "time_of_day": selected.get("time_of_day", "daytime_sunny"),
             "blocked_words": selected.get("blocked_words", []),
@@ -2059,7 +2059,7 @@ class MusicVideoDirector:
             {"duration": 4.0, "lyric": q, "queries": [q], "is_chorus": False, "is_chorus_drop": False}
             for q in (queries * ((count // max(1, len(queries))) + 1))[:count]
         ]
-        theme_info = LYRICAL_THEMES["TROPICAL_COASTAL"]
+        theme_info = LYRICAL_THEMES["BESO_DE_LITIO_ROCK"]
         return self.fetch_timeline_broll(dummy_scenes, theme_info, target_dir, target_dir.name)
 
     def _clean_official_lyrics_lines(self, lyrics_text: str) -> List[str]:
@@ -2627,7 +2627,7 @@ class MusicVideoDirector:
         accent_color: str,
         is_short: bool,
         out_ass_path: Path,
-        subtitle_tag: str = "VIDEOCLIP OFICIAL   •   TROPI-POP ACÚSTICO",
+        subtitle_tag: str = "VIDEOCLIP OFICIAL   •   INDIE ROCK & POP-PUNK",
         total_duration: float = 0.0,
     ) -> Path:
         """
@@ -2778,8 +2778,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         """
         from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-        is_malecon = "MALECON" in folder.name.upper() or artist_name.lower() == "malecón"
-        brand_slug = "MALECON" if is_malecon else "KAIJU_PARK"
+        is_malecon = False
+        brand_slug = "BESO_DE_LITIO"
 
         # ── 1. GENERACIÓN / OBTENCIÓN DE ARTE DE FONDO TEMÁTICO ORIGINAL ──
         bg_16_9 = folder / "thumb_bg_16_9.jpg"

@@ -41,33 +41,27 @@ ROOT = Path(__file__).resolve().parents[1]
 FPS = 30
 
 CARIBBEAN_ENVIRONMENTS_16_9 = [
-    "golden hour Caribbean oceanfront boardwalk (malecon) with warm sunlight reflecting on turquoise waves",
-    "cozy seaside acoustic guitar cafe terrace with steaming coffee cups and blooming bougainvillea",
-    "sunset sandy beach bonfire with silhouettes dancing barefoot and glowing orange sky",
-    "colorful colonial coastal street with pastel balconies, vintage guitars and warm afternoon breeze",
-    "wooden pier extending into crystal-clear turquoise Caribbean water under bright puffy clouds",
-    "lush tropical palm grove with swaying hammocks and golden sunbeams filtering through leaves",
-    "vintage convertible car parked overlooking a dramatic coastal cliff at magic hour",
-    "open-air rooftop terrace overlooking the Caribbean sea with warm string lights at dusk",
-    "sunlit artisan beach market with fresh coconuts, tropical mangoes and smiling warm atmosphere",
-    "coastal lighthouse bathed in pink and gold sunset light with gentle waves crashing below",
-    "sailing boat gliding across sparkling aquamarine water with a bright sunny horizon",
-    "charming wooden beach bar with acoustic ukuleles, warm fairy lights and tropical flowers",
-    "aerial scenic view of a curving turquoise bay with white sand and palm trees at golden hour",
-    "close-up cinematic shot of warm acoustic nylon guitar strings glowing in late afternoon sun",
-    "joyful group of friends clinking fresh coconut drinks on a sunny Caribbean terrace",
-    "twilight seaside promenade with reflections of warm amber streetlamps on wet cobblestones",
-    "tropical sunrise over calm glassy ocean waves with pastel gold and coral clouds",
-    "vibrant seaside music session under glowing string lights with warm bokeh and festive mood",
+    "underground indie rock club stage bathed in crimson red spotlights and atmospheric haze",
+    "vintage Telecaster electric guitar leaning against a glowing Marshall tube amplifier in a dark studio",
+    "late-night urban avenue with wet asphalt reflecting neon red and electric blue bar signs",
+    "indie rock concert crowd jumping with hands in the air under dramatic stage strobes",
+    "moody neon cocktail bar at 2 AM with crimson lighting, glass reflections and rock vinyl records",
+    "rooftop terrace overlooking a glowing night city skyline with moody 35mm film grain",
+    "drummer silhouette exploding behind cymbals with backlit crimson spotlights and smoke",
+    "night highway driving through neon city tunnels at 4 AM with dramatic red tail-light trails",
+    "backstage dressing room mirror framed with warm tungsten bulbs and electric guitar cases",
+    "rainy urban street outside a legendary rock venue with glowing marquee lights at midnight",
+    "close-up of distorted electric guitar strings vibrating under electric blue and crimson stage lights",
+    "young rebellious couple in leather jackets laughing under neon signs on a midnight street",
 ]
 
 SHORT_HOOKS_ES = [
-    "Si extrañas el mar, escucha esto 🌊✨",
-    "La canción perfecta para desconectar hoy ☀️🎸",
-    "Sube el volumen y siente la brisa del Caribe 🌴🎶",
-    "Esta melodía te va a alegrar el día entero 💛🌊",
-    "¿A quién le dedicarías esta canción? 🎸☀️",
-    "Modo vacaciones activado con Malecón 🌴✨",
+    "Sube el volumen — esto es Beso de Litio ⚡🎸",
+    "Rock en español con actitud nocturna 🔥🤘",
+    "El track perfecto para las 2 AM 🎸⚡",
+    "Guitarras crudas, cero filtros — Beso de Litio 🤘🔥",
+    "¿A quién le dedicarías este tema? ⚡🎸",
+    "Indie rock nocturno directo al volumen máximo 🔥🎶",
 ]
 
 
@@ -253,7 +247,7 @@ def _generate_scene_image(prompt_en: str, out_jpg: Path, width: int, height: int
         try:
             import requests
             orient = "landscape" if width >= height else "portrait"
-            q_terms = ["caribbean beach sunset", "acoustic guitar beach", "tropical sea golden hour", "coffee morning sunrise", "friends beach sunset"]
+            q_terms = ["rock concert stage lights", "electric guitar night", "neon bar night", "indie band live stage", "city street night neon"]
             r = requests.get(
                 "https://api.pexels.com/v1/search",
                 headers={"Authorization": pexels_key},
