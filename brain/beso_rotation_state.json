@@ -1,12 +1,14 @@
 {
   "used_songs": [
     "Lentes Oscuros en la Disco",
-    "Beso de Litio"
+    "Beso de Litio",
+    "Resaca de Domingo"
   ],
   "promo_counts": {},
   "published_song_urls": {
     "Lentes Oscuros en la Disco": "https://youtu.be/QxVXZbuL6Co",
-    "Beso de Litio": "https://youtu.be/Xjar4crR3sk"
+    "Beso de Litio": "https://youtu.be/Xjar4crR3sk",
+    "Resaca de Domingo": "https://youtu.be/YOPALKUD9jU"
   },
   "history": [
     {
@@ -20,6 +22,12 @@
       "mode": "cancion",
       "title": "Beso de Litio",
       "youtube": "https://youtu.be/Xjar4crR3sk"
+    },
+    {
+      "date": "2026-12-24T21:09:13",
+      "mode": "cancion",
+      "title": "Resaca de Domingo",
+      "youtube": "https://youtu.be/YOPALKUD9jU"
     }
   ]
 }
