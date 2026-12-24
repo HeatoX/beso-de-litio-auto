@@ -1095,14 +1095,8 @@ class MusicVideoDirector:
         }
 
     def _generate_ai_verse_queries(self, aligned_lines: List[Dict[str, Any]], theme_info: Dict[str, Any], title: str = "") -> Dict[int, List[str]]:
-        """
-        Director Visual con IA v5.0: Usa Gemini API para generar 4 búsquedas cinematográficas
-        por verso basadas en el contexto completo de la canción (título, hora del día, escenario
-        maestro, historia narrativa), produciendo planos de videoclip profesional.
-        """
-        gemini_key = getattr(config, "GEMINI_API_KEY", "") or os.getenv("GEMINI_API_KEY", "")
-        if not gemini_key or not aligned_lines:
-            return {}
+        """Beso de Litio: usa exclusivamente el pool curado de rock nocturno/conciertos (cero queries literales que devuelven stock de playa)."""
+        return {}
 
         theme_name = theme_info.get("theme_name", "")
         cultural_ctx = theme_info.get("cultural_context", "")
@@ -1476,11 +1470,33 @@ class MusicVideoDirector:
         if theme_blocked and contains_blocked_word(meta_low, theme_blocked):
             return False
 
+        # 7. Escudo Estricto Beso de Litio: CERO playas/agua/naturaleza/día + exige al menos 1 palabra rock/noche/concierto en el slug
+        if theme_key == "BESO_DE_LITIO_ROCK":
+            hard_ban = {
+                "beach", "playa", "ocean", "sea", "water", "lagoon", "maldives", "hammock",
+                "swing", "pier", "bungalow", "vacation", "resort", "hotel", "pool", "swim",
+                "palm", "tropical", "island", "coast", "shore", "sand", "surf", "sunny",
+                "sunshine", "daylight", "morning", "nature", "forest", "mountain", "flower",
+                "garden", "farm", "field", "river", "lake", "boat", "yacht", "sailboat", "cliff",
+            }
+            if any(b in meta_low for b in hard_ban):
+                return False
+            rock_night_ok = {
+                "rock", "guitar", "concert", "stage", "band", "music", "drum", "singer",
+                "neon", "night", "club", "bar", "party", "city", "street", "car", "crowd",
+                "light", "dark", "dance", "dj", "mic", "electric", "punk", "studio", "smoke",
+                "urban", "perform", "musician", "bass", "amp", "vinyl", "spotlight", "laser",
+                "rave", "live", "band", "rooftop", "taxi", "highway", "drink", "cocktail",
+            }
+            if not any(ok in meta_low for ok in rock_night_ok):
+                return False
+
         return True
 
     # Rango de brillo medio (luma 0-255) aceptado por hora del día del tema.
     # Calibrado con clips reales: noches con velas/fuego ~0-85, escenas diurnas ~90-130.
     LUMA_LIMITS_BY_TIME = {
+        "night_neon_rock": (6.0, 96.0),
         "night_candles": (6.0, 90.0),
         "night_urban": (6.0, 100.0),
         "night_rain": (6.0, 100.0),
@@ -1931,9 +1947,8 @@ class MusicVideoDirector:
                     time.sleep(0.12)
                     continue
 
-            # Pasadas: 1) inédito + luz correcta  2) permite metraje de otras canciones  3) relaja luz
-            # (la 3ª solo ocurre si no hay alternativa: siempre es mejor que repetir un clip)
-            for allow_other_song_reuse, enforce_light in ((False, True), (True, True), (True, False)):
+            # Pasadas estrictas de iluminación: NUNCA relajar enforce_light para no colar clips de día/playa
+            for allow_other_song_reuse, enforce_light in ((False, True), (True, True)):
                 for q in queries:
                     candidates = self._search_pexels_candidates(q, theme_key, theme_info=theme_info)
                     if not candidates:
