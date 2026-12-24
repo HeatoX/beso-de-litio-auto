@@ -1,0 +1,7 @@
+output/
+musica para subir a youtube/
+__pycache__/
+*.pyc
+brain/youtube_token.json
+brain/hf_tokens.json
+.env

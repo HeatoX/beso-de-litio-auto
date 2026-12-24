@@ -1,0 +1,5 @@
+"""
+CANCIONERO OFICIAL ÉLITE — BESO DE LITIO (Generado por Gemini AI)
+"""
+
+BESO_DE_LITIO_SONGBOOK_GEMINI = []
