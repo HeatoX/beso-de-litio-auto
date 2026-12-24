@@ -191,9 +191,11 @@ def _restore_cached_song_audio(slug: str, out_wav: Path) -> bool:
 def _produce_audio_master(song: Dict[str, Any], out_wav: Path, slug: str, allow_cloud_cache: bool = False) -> Path:
     if out_wav.is_file() and out_wav.stat().st_size > 200_000:
         return out_wav
-    if allow_cloud_cache and _restore_cached_song_audio(slug, out_wav):
-        (out_wav.parent / "5_LETRA_COMPLETA.txt").write_text(f"BESO DE LITIO — {song['title'].upper()}\n\n{song.get('lyrics', '')}", encoding="utf-8")
-        return out_wav
+    if allow_cloud_cache:
+        if _restore_cached_song_audio(slug, out_wav):
+            (out_wav.parent / "5_LETRA_COMPLETA.txt").write_text(f"BESO DE LITIO — {song['title'].upper()}\n\n{song.get('lyrics', '')}", encoding="utf-8")
+            return out_wav
+        raise RuntimeError(f"❌ BLOQUEO ANTI-CAMBIO-DE-RITMO: Short de '{song['title']}' sin audio exacto en beso-songs-audio.")
     out_wav.parent.mkdir(parents=True, exist_ok=True)
     from modulo_3_musica_y_ritmo_n8n.rhythm_and_sound_engine import RhythmAndSoundEngine
 
