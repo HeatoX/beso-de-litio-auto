@@ -1237,13 +1237,14 @@ class MusicVideoDirector:
             for q in ai_queries:
                 _add_if_clean(q)
 
-        # 2. Diccionario semántico local verso-a-escena (complemento)
-        for triggers, queries in VERSE_VISUAL_RULES:
-            for trig in triggers:
-                if self._strip_accents(trig) in clean_v:
-                    shifted = queries[idx % len(queries):] + queries[:idx % len(queries)]
-                    for q in shifted:
-                        _add_if_clean(q)
+        # 2. Diccionario semántico local verso-a-escena (omitir en BESO_DE_LITIO_ROCK para 0% café/bus/playa de Malecón)
+        if theme_info.get("theme_key") != "BESO_DE_LITIO_ROCK":
+            for triggers, queries in VERSE_VISUAL_RULES:
+                for trig in triggers:
+                    if self._strip_accents(trig) in clean_v:
+                        shifted = queries[idx % len(queries):] + queries[:idx % len(queries)]
+                        for q in shifted:
+                            _add_if_clean(q)
 
         # 3. Pool rotativo del tema (solo si faltan consultas)
         if len(matched_queries) < 4:
