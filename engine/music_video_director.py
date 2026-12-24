@@ -1093,11 +1093,6 @@ class MusicVideoDirector:
             "blocked_words": selected["blocked_words"],
             "confidence_scores": {"BESO_DE_LITIO_ROCK": 100}
         }
-            "broll_pool": selected["broll_pool"],
-            "time_of_day": selected.get("time_of_day", "daytime_sunny"),
-            "blocked_words": selected.get("blocked_words", []),
-            "confidence_scores": scores
-        }
 
     def _generate_ai_verse_queries(self, aligned_lines: List[Dict[str, Any]], theme_info: Dict[str, Any], title: str = "") -> Dict[int, List[str]]:
         """
