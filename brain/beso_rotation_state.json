@@ -1,10 +1,12 @@
 {
   "used_songs": [
-    "Lentes Oscuros en la Disco"
+    "Lentes Oscuros en la Disco",
+    "Beso de Litio"
   ],
   "promo_counts": {},
   "published_song_urls": {
-    "Lentes Oscuros en la Disco": "https://youtu.be/QxVXZbuL6Co"
+    "Lentes Oscuros en la Disco": "https://youtu.be/QxVXZbuL6Co",
+    "Beso de Litio": "https://youtu.be/Xjar4crR3sk"
   },
   "history": [
     {
@@ -12,6 +14,12 @@
       "mode": "cancion",
       "title": "Lentes Oscuros en la Disco",
       "youtube": "https://youtu.be/QxVXZbuL6Co"
+    },
+    {
+      "date": "2026-12-24T20:38:06",
+      "mode": "cancion",
+      "title": "Beso de Litio",
+      "youtube": "https://youtu.be/Xjar4crR3sk"
     }
   ]
 }
