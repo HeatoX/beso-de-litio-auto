@@ -215,6 +215,23 @@ def _produce_audio_master(song: Dict[str, Any], out_wav: Path, slug: str, allow_
     res_p = Path(res[0] if isinstance(res, tuple) else (res or out_wav))
     if not res_p.is_file() or res_p.stat().st_size < 100_000:
         raise RuntimeError(f"Audio maestro Beso de Litio falló: {res_p}")
+    # Limitar duración máxima a 2:55 (175s) con fade-out de estudio para evitar outros instrumentales de 5 min
+    try:
+        dur_s = float(subprocess.check_output(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(res_p)],
+            timeout=15,
+        ).decode().strip() or 0)
+        if dur_s > 182.0:
+            trimmed = res_p.with_suffix(".trim.wav")
+            subprocess.run(
+                ["ffmpeg", "-y", "-loglevel", "error", "-i", str(res_p), "-t", "175",
+                 "-af", "afade=t=out:st=169:d=6", "-ar", "44100", "-ac", "2", "-c:a", "pcm_s16le", str(trimmed)],
+                check=True, timeout=60,
+            )
+            trimmed.replace(res_p)
+            logger.info("✂️ Audio Beso de Litio ajustado de %.1fs a 175.0s (2:55) con fade-out limpio.", dur_s)
+    except Exception as _te:
+        logger.warning("Trim check skipped: %s", _te)
     try:
         sung = eng._format_lyrics_for_yue(raw_lyrics)
     except Exception:
