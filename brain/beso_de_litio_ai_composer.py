@@ -393,3 +393,8 @@ class BesoDeLitioComposer:
 
 
 composer = BesoDeLitioComposer()
+
+
+def generate_beso_de_litio_song_with_gemini() -> dict:
+    """Entry point usado por cloud_beso_runner.py cuando se agota el catálogo base."""
+    return composer.compose_autonomous_viral_hit()
