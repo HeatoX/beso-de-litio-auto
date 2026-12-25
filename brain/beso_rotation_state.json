@@ -5,7 +5,9 @@
     "Resaca de Domingo",
     "Taxi a las Cuatro"
   ],
-  "promo_counts": {},
+  "promo_counts": {
+    "Resaca de Domingo": 1
+  },
   "published_song_urls": {
     "Lentes Oscuros en la Disco": "https://youtu.be/QxVXZbuL6Co",
     "Beso de Litio": "https://youtu.be/Xjar4crR3sk",
@@ -36,6 +38,12 @@
       "mode": "cancion",
       "title": "Taxi a las Cuatro",
       "youtube": "https://youtu.be/g_FBx8h16DQ"
+    },
+    {
+      "date": "2026-12-25T19:05:33",
+      "mode": "short",
+      "title": "Resaca de Domingo",
+      "youtube": "https://youtube.com/shorts/VJLmpdfb29s"
     }
   ]
 }
