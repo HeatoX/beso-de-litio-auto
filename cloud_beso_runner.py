@@ -278,6 +278,62 @@ def _upload_to_youtube(video_path: Path, title: str, description: str, tags: Lis
     return url
 
 
+def _stamp_beso_short_badge(video_path: Path, song_title: str) -> Path:
+    """Estampa badge rock neón carmesí ('BESO DE LITIO • NUEVO SINGLE' + título + CTA) en Shorts 9:16."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+        w, h = 1080, 1920
+        badge_png = video_path.parent / "_beso_short_badge.png"
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        f_sub = f_main = f_cta = None
+        for fp in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/segoeuib.ttf", "C:/Windows/Fonts/arialbd.ttf"):
+            if Path(fp).is_file():
+                f_sub = ImageFont.truetype(fp, 24)
+                f_main = ImageFont.truetype(fp, 38)
+                f_cta = ImageFont.truetype(fp, 26)
+                break
+        f_sub = f_sub or ImageFont.load_default()
+        f_main = f_main or ImageFont.load_default()
+        f_cta = f_cta or ImageFont.load_default()
+
+        # Top-safe neon crimson rock badge (clear of Shorts notch/header)
+        bx, by, bw, bh = 54, 145, 720, 112
+        d.rounded_rectangle([bx, by, bx + bw, by + bh], radius=18, fill=(10, 8, 12, 192), outline=(230, 36, 59, 235), width=3)
+        d.rectangle([bx + 18, by + 18, bx + 26, by + bh - 18], fill=(230, 36, 59, 255))
+        d.text((bx + 42, by + 16), "BESO DE LITIO   •   NUEVO SINGLE", font=f_sub, fill=(255, 77, 109, 255))
+        d.text((bx + 42, by + 52), song_title.upper()[:24], font=f_main, fill=(255, 255, 255, 252))
+
+        # Bottom-safe crimson pill CTA pointing to full song link
+        cta_txt = "CANCION COMPLETA EN LA DESCRIPCION"
+        cw = d.textbbox((0, 0), cta_txt, font=f_cta)[2]
+        cx = (w - cw) // 2
+        cy = 1585
+        d.rounded_rectangle([cx - 28, cy - 12, cx + cw + 28, cy + 44], radius=24, fill=(230, 36, 59, 215), outline=(255, 255, 255, 180), width=2)
+        d.text((cx, cy), cta_txt, font=f_cta, fill=(255, 255, 255, 255))
+        im.save(badge_png)
+
+        stamped = video_path.with_suffix(".badged.mp4")
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error",
+                "-i", str(video_path), "-i", str(badge_png),
+                "-filter_complex", "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920[base];[base][1:v]overlay=0:0:eof_action=repeat,format=yuv420p[vout]",
+                "-map", "[vout]", "-map", "0:a?",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-c:a", "copy", "-movflags", "+faststart",
+                str(stamped),
+            ],
+            check=True, timeout=240,
+        )
+        badge_png.unlink(missing_ok=True)
+        if stamped.is_file() and stamped.stat().st_size > 200_000:
+            stamped.replace(video_path)
+            logger.info("🔥 Badge rock neón carmesí estampado en Short de '%s'.", song_title)
+    except Exception as exc:
+        logger.warning("Badge Short omitido: %s", exc)
+    return video_path
+
+
 def _notify_telegram(title: str, yt_url: str, mode: str) -> None:
     tok, cid = os.getenv("TELEGRAM_BOT_TOKEN", "").strip(), os.getenv("TELEGRAM_CHAT_ID", "").strip()
     if not tok or not cid:
@@ -367,6 +423,7 @@ def main() -> None:
         video_file = Path(vid_res.get("video_9_16") or (release_dir / "video_shorts_9_16.mp4"))
         if not video_file.is_file() or video_file.stat().st_size < 200_000:
             video_file = produce_malecon_promo_short(release_dir, audio_wav, title, theme, lyrics, variant_idx=variant)["video_9_16"]
+        video_file = _stamp_beso_short_badge(video_file, title)
         full_url = (state.get("published_song_urls") or {}).get(title, "")
         link_line = f"🎸 Escucha la canción completa aquí 👉 {full_url}\n" if full_url else f"🎸 Escucha '{title}' completa en @BesoDeLitioOficial.\n"
         yt_title = f"Beso de Litio — {title} ⚡🎸 #Shorts"
