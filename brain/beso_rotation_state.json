@@ -6,7 +6,7 @@
     "Taxi a las Cuatro"
   ],
   "promo_counts": {
-    "Resaca de Domingo": 1,
+    "Resaca de Domingo": 2,
     "Taxi a las Cuatro": 2
   },
   "published_song_urls": {
@@ -57,6 +57,12 @@
       "mode": "short",
       "title": "Taxi a las Cuatro",
       "youtube": "https://youtube.com/shorts/hoNxorn06K8"
+    },
+    {
+      "date": "2026-12-27T21:08:06",
+      "mode": "short",
+      "title": "Resaca de Domingo",
+      "youtube": "https://youtube.com/shorts/454JL7UVDYM"
     }
   ]
 }
