@@ -3,7 +3,8 @@
     "Lentes Oscuros en la Disco",
     "Beso de Litio",
     "Resaca de Domingo",
-    "Taxi a las Cuatro"
+    "Taxi a las Cuatro",
+    "No Te Hagas La Santa"
   ],
   "promo_counts": {
     "Resaca de Domingo": 3,
@@ -13,7 +14,8 @@
     "Lentes Oscuros en la Disco": "https://youtu.be/QxVXZbuL6Co",
     "Beso de Litio": "https://youtu.be/Xjar4crR3sk",
     "Resaca de Domingo": "https://youtu.be/YOPALKUD9jU",
-    "Taxi a las Cuatro": "https://youtu.be/g_FBx8h16DQ"
+    "Taxi a las Cuatro": "https://youtu.be/g_FBx8h16DQ",
+    "No Te Hagas La Santa": "https://youtu.be/rzeKIR6POjc"
   },
   "history": [
     {
@@ -69,6 +71,12 @@
       "mode": "short",
       "title": "Resaca de Domingo",
       "youtube": "https://youtube.com/shorts/uyd7kkFyM9w"
+    },
+    {
+      "date": "2026-12-28T23:21:32",
+      "mode": "cancion",
+      "title": "No Te Hagas La Santa",
+      "youtube": "https://youtu.be/rzeKIR6POjc"
     }
   ]
 }
