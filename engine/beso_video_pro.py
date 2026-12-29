@@ -68,7 +68,7 @@ ROCK_PEXELS_FALLBACK_QUERIES = [
     "leather jacket walking night street",
 ]
 
-CARIBBEAN_ENVIRONMENTS_16_9 = [
+ROCK_ENVIRONMENTS_16_9 = [
     "underground indie rock club stage bathed in crimson red spotlights and atmospheric haze",
     "vintage Telecaster electric guitar leaning against a glowing Marshall tube amplifier in a dark studio",
     "late-night urban avenue with wet asphalt reflecting neon red and electric blue bar signs",
@@ -177,7 +177,7 @@ def _build_lyric_pexels_queries(title: str, theme: str, lyrics: str, num_scenes:
     return [ROCK_PEXELS_FALLBACK_QUERIES[(base_idx + i) % len(ROCK_PEXELS_FALLBACK_QUERIES)] for i in range(num_scenes)]
 
 
-def _ensure_bright_caribbean_image(img_path: Path, min_luma: float = 26.0) -> None:
+def _ensure_clear_night_image(img_path: Path, min_luma: float = 26.0) -> None:
     """Escudo Anti-Pantallas-Negras: evita cuadros completamente oscuros preservando el contraste nocturno rock."""
     try:
         with Image.open(img_path) as im:
@@ -287,7 +287,7 @@ def _generate_scene_image(prompt_en: str, out_jpg: Path, width: int, height: int
             im = im.resize((width, height), Image.Resampling.LANCZOS)
             im.save(out_jpg, format="JPEG", quality=92)
         tmp.unlink(missing_ok=True)
-        _ensure_bright_caribbean_image(out_jpg)
+        _ensure_clear_night_image(out_jpg)
         return out_jpg.is_file() and out_jpg.stat().st_size > 15000
 
     # Capa 1: FLUX.1-schnell vía HF ZeroGPU (usando tus tokens de brain/hf_tokens.json)
@@ -393,7 +393,7 @@ def _build_storyboard_prompts(title: str, theme: str, lyrics: str, num_scenes: i
                     if isinstance(arr, list) and len(arr) >= max(4, num_scenes // 2):
                         cleaned = [_FORBIDDEN_BEACH_RE.sub("urban night", str(x).strip()) for x in arr if str(x).strip()]
                         while len(cleaned) < num_scenes:
-                            cleaned.append(CARIBBEAN_ENVIRONMENTS_16_9[len(cleaned) % len(CARIBBEAN_ENVIRONMENTS_16_9)])
+                            cleaned.append(ROCK_ENVIRONMENTS_16_9[len(cleaned) % len(ROCK_ENVIRONMENTS_16_9)])
                         return cleaned[:num_scenes]
                 except Exception:
                     continue
@@ -404,7 +404,7 @@ def _build_storyboard_prompts(title: str, theme: str, lyrics: str, num_scenes: i
     base_idx = int(hashlib.md5(title.encode("utf-8", errors="ignore")).hexdigest()[:6], 16)
     out: List[str] = []
     for i in range(num_scenes):
-        env = CARIBBEAN_ENVIRONMENTS_16_9[(base_idx + i) % len(CARIBBEAN_ENVIRONMENTS_16_9)]
+        env = ROCK_ENVIRONMENTS_16_9[(base_idx + i) % len(ROCK_ENVIRONMENTS_16_9)]
         out.append(f"Cinematic music video scene illustrating '{title}' ({theme[:60]}), {env}")
     return out
 
@@ -559,7 +559,7 @@ def _write_karaoke_ass(
     return out_ass
 
 
-def generate_malecon_thumbnail(bg_jpg: Path, title: str, out_jpg: Path) -> Path:
+def generate_beso_thumbnail(bg_jpg: Path, title: str, out_jpg: Path) -> Path:
     """Genera Miniatura 16:9 (1280x720) de Alto CTR estilo lanzamiento oficial de banda viral."""
     out_jpg.parent.mkdir(parents=True, exist_ok=True)
     im = Image.open(bg_jpg).convert("RGB").resize((1280, 720), Image.Resampling.LANCZOS)
@@ -637,7 +637,7 @@ def _find_catchiest_segment(audio_path: Path, clip_dur: float = 24.0, variant_id
     return max(0.0, min(total_dur - clip_dur - 1.0, anchors[variant_idx % 3]))
 
 
-def produce_malecon_long_video(
+def produce_beso_long_video(
     release_dir: Path,
     audio_path: Path,
     title: str,
@@ -744,12 +744,12 @@ def produce_malecon_long_video(
         check=True, timeout=420,
     )
 
-    thumb_jpg = generate_malecon_thumbnail(first_img, title, release_dir / "3_MINIATURA_YOUTUBE_ALTO_CTR.jpg")
+    thumb_jpg = generate_beso_thumbnail(first_img, title, release_dir / "3_MINIATURA_YOUTUBE_ALTO_CTR.jpg")
     logger.info("✅ [Beso de Litio 16:9] Listo: %s (%.1f MB)", final_mp4.name, final_mp4.stat().st_size / (1024 * 1024))
     return {"video_16_9": final_mp4, "thumbnail": thumb_jpg}
 
 
-def produce_malecon_promo_short(
+def produce_beso_promo_short(
     release_dir: Path,
     audio_path: Path,
     title: str,
@@ -869,6 +869,6 @@ def produce_malecon_promo_short(
         ],
         check=True, timeout=240,
     )
-    thumb_jpg = generate_malecon_thumbnail(first_img, title, sh_dir / "thumb_short.jpg")
+    thumb_jpg = generate_beso_thumbnail(first_img, title, sh_dir / "thumb_short.jpg")
     logger.info("✅ [Beso de Litio Short 9:16 v%d] Listo: %s (%.1f MB)", variant_idx, out_short.name, out_short.stat().st_size / (1024 * 1024))
     return {"video_9_16": out_short, "thumbnail": thumb_jpg, "hook": hook_txt, "start_sec": round(start_sec, 1)}

@@ -357,7 +357,7 @@ def main() -> None:
     t0 = time.time()
     state = _load_state()
     from engine.music_video_director import MusicVideoDirector
-    from engine.malecon_video_pro import produce_malecon_long_video, produce_malecon_promo_short, generate_malecon_thumbnail
+    from engine.beso_video_pro import produce_beso_long_video, produce_beso_promo_short, generate_beso_thumbnail
 
     # Si piden Short pero todavía no hay ninguna canción pública en el canal, producir primero 1 canción completa!
     mode = args.mode
@@ -385,13 +385,13 @@ def main() -> None:
         vid_res = mvd.produce_from_folder(str(release_dir), mode="16:9") or {}
         video_file = Path(vid_res.get("video_16_9") or (release_dir / "video_youtube_16_9.mp4"))
         if not video_file.is_file() or video_file.stat().st_size < 500_000:
-            video_file = produce_malecon_long_video(release_dir, audio_wav, title, theme, lyrics)["video_16_9"]
+            video_file = produce_beso_long_video(release_dir, audio_wav, title, theme, lyrics)["video_16_9"]
         thumb_file = release_dir / "3_MINIATURA_YOUTUBE_ALTO_CTR.jpg"
         if not thumb_file.is_file():
             bg = release_dir / "_thumb_bg.jpg"
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "12", "-i", str(video_file), "-vframes", "1", "-q:v", "2", str(bg)], timeout=20)
             if bg.is_file():
-                thumb_file = generate_malecon_thumbnail(bg, title, thumb_file)
+                thumb_file = generate_beso_thumbnail(bg, title, thumb_file)
         yt_title = f"Beso de Litio — {title} (Video Oficial) ⚡🎸"
         yt_desc = (
             f"⚡🎸 '{title}' — Nuevo lanzamiento oficial de BESO DE LITIO.\n{theme}\n\n"
@@ -422,7 +422,7 @@ def main() -> None:
         vid_res = mvd.produce_from_folder(str(release_dir), mode="9:16") or {}
         video_file = Path(vid_res.get("video_9_16") or (release_dir / "video_shorts_9_16.mp4"))
         if not video_file.is_file() or video_file.stat().st_size < 200_000:
-            video_file = produce_malecon_promo_short(release_dir, audio_wav, title, theme, lyrics, variant_idx=variant)["video_9_16"]
+            video_file = produce_beso_promo_short(release_dir, audio_wav, title, theme, lyrics, variant_idx=variant)["video_9_16"]
         video_file = _stamp_beso_short_badge(video_file, title)
         full_url = (state.get("published_song_urls") or {}).get(title, "")
         link_line = f"🎸 Escucha la canción completa aquí 👉 {full_url}\n" if full_url else f"🎸 Escucha '{title}' completa en @BesoDeLitioOficial.\n"
