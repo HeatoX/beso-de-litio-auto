@@ -8,7 +8,8 @@
   ],
   "promo_counts": {
     "Resaca de Domingo": 3,
-    "Taxi a las Cuatro": 2
+    "Taxi a las Cuatro": 2,
+    "No Te Hagas La Santa": 1
   },
   "published_song_urls": {
     "Lentes Oscuros en la Disco": "https://youtu.be/QxVXZbuL6Co",
@@ -77,6 +78,12 @@
       "mode": "cancion",
       "title": "No Te Hagas La Santa",
       "youtube": "https://youtu.be/rzeKIR6POjc"
+    },
+    {
+      "date": "2026-12-29T21:03:52",
+      "mode": "short",
+      "title": "No Te Hagas La Santa",
+      "youtube": "https://youtube.com/shorts/ubl7PBhAxgM"
     }
   ]
 }
