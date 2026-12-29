@@ -1,18 +1,18 @@
 """
-Director Cinematográfico Pro & Generador de Shorts Promocionales — MALECÓN (@MaleconOficial).
+Director Cinematográfico Pro & Generador de Shorts Promocionales — BESO DE LITIO (@BesoDeLitioOficial).
 
 100% Linux/Windows-safe y $0 en GitHub Actions:
 - Videoclip Largo 16:9 (1920x1080, 30 FPS, CRF 19, ~50-80 MB):
-  * 16 a 20 escenas cinematográficas ÚNICAS por canción (cambio cada ~8-10s, cero imágenes estáticas).
-  * Generación FLUX.1-schnell (ZeroGPU con rotación de hf_tokens.json) -> Pollinations AI (sin &model=flux).
-  * Escudo Anti-Pantallas-Negras (luminancia >= 38) + Color Grading cálido caribeño Golden Hour.
-  * Movimiento continuo de cámara (push-in, pull-out, pan lateral, tilt) + transiciones xfade (0.45s).
-  * Letras karaoke sincronizadas (.ass) con fuente DejaVu Sans / Montserrat.
-  * Miniatura 16:9 de Alto CTR (1280x720) con badge oficial MALECÓN.
+  * 14 a 20 escenas cinematográficas ÚNICAS sincronizadas con la letra de la canción (cambio cada ~9s, cero imágenes estáticas).
+  * Queries Pexels HD generadas desde la letra vía Gemini (flash-lite -> flash) con sanitizador anti-playa + fallbacks nocturnos indie-rock.
+  * Respaldo IA FLUX.1-schnell (ZeroGPU con rotación de hf_tokens.json) -> Pollinations AI -> Pexels Photo HD nocturno.
+  * Escudo Anti-Pantallas-Negras suave (luminancia >= 26) preservando contraste nocturno neón carmesí y azul eléctrico.
+  * Movimiento continuo de cámara (push-in, pull-out, pan lateral, tilt) + letras karaoke sincronizadas (.ass).
+  * Miniatura 16:9 de Alto CTR (1280x720) con badge oficial BESO DE LITIO en neón carmesí.
 - Shorts Promocionales 9:16 (1080x1920, 30 FPS, CRF 19, ~12-20 MB):
-  * Extrae el fragmento más pegajoso (22-26s) con soporte para 3 ángulos/trozos distintos por canción
+  * Extrae el fragmento más pegajoso (24s) con soporte para 3 ángulos/trozos distintos por canción
     (clip_variant 0 = Coro Principal, 1 = Clímax/Puente, 2 = Intro+Hook).
-  * 6 cortes rápidos (~3.8s cada uno) en 9:16 nativo + gancho emocional superior + letra karaoke + CTA inferior.
+  * 6 cortes rápidos (~4s cada uno) en 9:16 nativo alineados con la letra + gancho + karaoke + CTA @BesoDeLitioOficial.
 """
 
 from __future__ import annotations
@@ -35,10 +35,38 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageStat
 
-logger = logging.getLogger("Malecon.VideoPro")
+logger = logging.getLogger("BesoDeLitio.VideoPro")
 
 ROOT = Path(__file__).resolve().parents[1]
 FPS = 30
+
+_CRIMSON_RGB = (230, 36, 59)
+
+_FORBIDDEN_BEACH_WORDS = (
+    "beach", "playa", "palm", "tropical", "caribbean", "ocean", "sea",
+    "surf", "bikini", "sand", "hammock", "sailing", "island", "sunny",
+    "sunshine", "coffee", "malecón", "malecon",
+)
+
+_FORBIDDEN_BEACH_RE = re.compile(
+    r"\b(" + "|".join(re.escape(w) for w in _FORBIDDEN_BEACH_WORDS) + r")\b",
+    flags=re.IGNORECASE,
+)
+
+ROCK_PEXELS_FALLBACK_QUERIES = [
+    "electric guitar stage red lights",
+    "indie rock concert crowd night",
+    "neon city street rain night",
+    "drummer playing dark stage spotlight",
+    "night driving highway city lights",
+    "rock band live performance smoke",
+    "moody neon bar night reflections",
+    "young couple neon street midnight",
+    "vinyl record player dark moody",
+    "city rooftop skyline night lights",
+    "microphone concert stage dark haze",
+    "leather jacket walking night street",
+]
 
 CARIBBEAN_ENVIRONMENTS_16_9 = [
     "underground indie rock club stage bathed in crimson red spotlights and atmospheric haze",
@@ -94,16 +122,71 @@ def get_audio_duration(audio_path: Path) -> float:
         return 165.0
 
 
-def _ensure_bright_caribbean_image(img_path: Path, min_luma: float = 42.0) -> None:
-    """Escudo Anti-Pantallas-Negras: garantiza luminosidad cálida y vibrante."""
+def _sanitize_rock_query(query: str, fallback_idx: int = 0) -> str:
+    """Neutraliza cualquier referencia tropical/playa y garantiza una query urbana nocturna/indie rock."""
+    q = re.sub(r"\s+", " ", (query or "").strip().strip("\"'.,;"))
+    if len(q) < 4 or _FORBIDDEN_BEACH_RE.search(q):
+        return ROCK_PEXELS_FALLBACK_QUERIES[fallback_idx % len(ROCK_PEXELS_FALLBACK_QUERIES)]
+    return q[:80]
+
+
+def _build_lyric_pexels_queries(title: str, theme: str, lyrics: str, num_scenes: int) -> List[str]:
+    """Genera queries cortas de Pexels Video (en inglés) fieles a la letra con estética indie-rock nocturna."""
+    base_idx = int(hashlib.md5(f"{title}|pexels".encode("utf-8", errors="ignore")).hexdigest()[:6], 16)
+    api_key = (
+        os.getenv("GEMINI_API_KEY", "").strip()
+        or os.getenv("GEMINI_API_KEY_1", "").strip()
+        or os.getenv("GEMINI_BACKUP_KEY", "").strip()
+    )
+    if api_key:
+        try:
+            from google import genai
+            from google.genai import types
+            client = genai.Client(
+                api_key=api_key,
+                http_options=types.HttpOptions(api_version="v1beta", timeout=25_000),
+            )
+            prompt = (
+                f"You are a music video footage supervisor for the Spanish indie-rock / post-punk band 'Beso de Litio' "
+                f"(nocturnal urban nightlife, neon crimson & electric blue mood, dramatic emotional storytelling).\n"
+                f"Song Title: '{title}'\nTheme: '{theme}'\nLyrics:\n{lyrics[:1600]}\n\n"
+                f"Return ONLY a JSON array of exactly {num_scenes} short English Pexels stock video search queries (3 to 5 words each) "
+                f"matching the progression and emotion of the lyrics from start to finish. "
+                f"STRICTLY FORBIDDEN: beaches, palms, tropical scenes, ocean, sea, surf, sand, sunny daylight, coffee, hammocks, boats, islands. "
+                f"Every query must be visual, filmable stock footage fitting a nocturnal indie-rock music video."
+            )
+            for model_id in ("gemini-flash-lite-latest", "gemini-flash-latest"):
+                try:
+                    resp = client.models.generate_content(
+                        model=model_id,
+                        contents=prompt,
+                        config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.8),
+                    )
+                    arr = json.loads((resp.text or "").strip())
+                    if isinstance(arr, list) and arr:
+                        cleaned = [_sanitize_rock_query(str(x), base_idx + i) for i, x in enumerate(arr) if str(x).strip()]
+                        while len(cleaned) < num_scenes:
+                            cleaned.append(ROCK_PEXELS_FALLBACK_QUERIES[(base_idx + len(cleaned)) % len(ROCK_PEXELS_FALLBACK_QUERIES)])
+                        return cleaned[:num_scenes]
+                except Exception as exc:
+                    logger.debug("Lyric Pexels query model %s falló: %s", model_id, exc)
+                    continue
+        except Exception as exc:
+            logger.debug("Lyric Pexels query Gemini fallback: %s", exc)
+
+    return [ROCK_PEXELS_FALLBACK_QUERIES[(base_idx + i) % len(ROCK_PEXELS_FALLBACK_QUERIES)] for i in range(num_scenes)]
+
+
+def _ensure_bright_caribbean_image(img_path: Path, min_luma: float = 26.0) -> None:
+    """Escudo Anti-Pantallas-Negras: evita cuadros completamente oscuros preservando el contraste nocturno rock."""
     try:
         with Image.open(img_path) as im:
             rgb = im.convert("RGB")
             luma = float(ImageStat.Stat(rgb.convert("L")).mean[0])
             if luma < min_luma:
-                factor = min(2.3, max(1.4, (min_luma + 20.0) / max(8.0, luma)))
+                factor = min(2.0, max(1.25, (min_luma + 14.0) / max(8.0, luma)))
                 rgb = ImageEnhance.Brightness(rgb).enhance(factor)
-                rgb = ImageEnhance.Color(rgb).enhance(1.15)
+                rgb = ImageEnhance.Color(rgb).enhance(1.12)
                 rgb.save(img_path, format="JPEG", quality=92)
     except Exception:
         pass
@@ -113,7 +196,7 @@ _USED_PEXELS_IDS: set[int] = set()
 
 
 def _fetch_pexels_video_clip(query: str, out_mp4: Path, duration: float, width: int, height: int) -> Optional[Path]:
-    """Capa 1 ($0): Descarga video REAL HD en movimiento de Pexels Video API (playas, guitarra, café, baile, atardecer)."""
+    """Capa 1 ($0): Descarga video REAL HD en movimiento de Pexels Video API (urbano nocturno, rock, neón)."""
     api_key = os.getenv("PEXELS_API_KEY", "").strip()
     if not api_key:
         return None
@@ -176,13 +259,14 @@ def _generate_scene_image(prompt_en: str, out_jpg: Path, width: int, height: int
     if out_jpg.is_file() and out_jpg.stat().st_size > 15000:
         return out_jpg
 
+    clean_p = _FORBIDDEN_BEACH_RE.sub("neon night street", prompt_en)
     clean_p = re.sub(
-        r"\b(pitch[\s-]*black|total\s+darkness|pure\s+black|dark\s+void|horror|scary)\b",
-        "warm golden hour Caribbean sunlight, clear vivid details",
-        prompt_en,
+        r"\b(pitch[\s-]*black|total\s+darkness|pure\s+black|dark\s+void)\b",
+        "moody crimson neon and electric blue lighting, clear vivid details",
+        clean_p,
         flags=re.IGNORECASE,
     ).strip()
-    final_p = f"{clean_p[:380]}, warm sunlit Latin pop music video cinematography, 35mm Kodak film look, vibrant turquoise and amber colors, zero text, no watermark"
+    final_p = f"{clean_p[:380]}, nocturnal indie rock music video cinematography, crimson neon and electric blue lighting, dramatic urban night contrast, 35mm film grain, zero text, no watermark"
     w_req, h_req = (1024, 576) if width >= height else (576, 1024)
 
     def _save_cropped(raw_bytes: bytes) -> bool:
@@ -241,7 +325,7 @@ def _generate_scene_image(prompt_en: str, out_jpg: Path, width: int, height: int
             logger.debug("Pollinations intento %d falló: %s", attempt + 1, exc)
             time.sleep(1.5)
 
-    # Capa 3: Pexels Photo HD (caribe / música / atardecer) — garantiza fotografía real NUNCA degradado
+    # Capa 3: Pexels Photo HD (urbano nocturno / rock / neón) — garantiza fotografía real NUNCA degradado
     pexels_key = os.getenv("PEXELS_API_KEY", "").strip()
     if pexels_key:
         try:
@@ -264,18 +348,18 @@ def _generate_scene_image(prompt_en: str, out_jpg: Path, width: int, height: int
         except Exception:
             pass
 
-    # Respaldo final PIL
-    im = Image.new("RGB", (width, height), (28, 115, 145))
+    # Respaldo final PIL (obsidiana a carmesí oscuro)
+    im = Image.new("RGB", (width, height), (14, 10, 18))
     draw = ImageDraw.Draw(im)
     for y in range(height):
         t = y / max(1, height - 1)
-        draw.line([(0, y), (width, y)], fill=(int(245 * (1 - t) + 18 * t), int(165 * (1 - t) + 95 * t), int(92 * (1 - t) + 135 * t)))
+        draw.line([(0, y), (width, y)], fill=(int(18 * (1 - t) + 120 * t), int(12 * (1 - t) + 20 * t), int(28 * (1 - t) + 42 * t)))
     im.save(out_jpg, format="JPEG", quality=90)
     return out_jpg
 
 
 def _build_storyboard_prompts(title: str, theme: str, lyrics: str, num_scenes: int) -> List[str]:
-    """Crea prompts cinematográficos distintos por escena usando Gemini v1beta -> fallback variado."""
+    """Crea prompts cinematográficos distintos por escena para Beso de Litio usando Gemini v1beta -> fallback nocturno."""
     api_key = (
         os.getenv("GEMINI_API_KEY", "").strip()
         or os.getenv("GEMINI_API_KEY_1", "").strip()
@@ -285,14 +369,20 @@ def _build_storyboard_prompts(title: str, theme: str, lyrics: str, num_scenes: i
         try:
             from google import genai
             from google.genai import types
-            client = genai.Client(api_key=api_key, http_options=types.HttpOptions(api_version="v1beta"))
-            prompt = (
-                f"You are a cinematic music video director for the Latin Acoustic Pop band 'Malecón' (sunny Caribbean coastal feel-good aesthetic like Camilo / Pedro Capó).\n"
-                f"Song Title: '{title}'\nTheme: '{theme}'\nLyrics:\n{lyrics[:1400]}\n\n"
-                f"Return ONLY a JSON array of exactly {num_scenes} distinct English visual scene descriptions (18-28 words each) that follow the story of the lyrics from start to finish. "
-                f"Every scene MUST have a DIFFERENT setting, camera angle, and warm golden-hour Caribbean lighting. No text, no watermarks, no dark/scary visuals."
+            client = genai.Client(
+                api_key=api_key,
+                http_options=types.HttpOptions(api_version="v1beta", timeout=25_000),
             )
-            for model_id in ("gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"):
+            prompt = (
+                f"You are a cinematic music video director for the Spanish indie rock / pop-punk band 'Beso de Litio' "
+                f"(nocturnal urban nightlife aesthetic, crimson neon and electric blue lighting, dramatic moody 35mm film look).\n"
+                f"Song Title: '{title}'\nTheme: '{theme}'\nLyrics:\n{lyrics[:1400]}\n\n"
+                f"Return ONLY a JSON array of exactly {num_scenes} distinct English visual scene descriptions (18-28 words each) "
+                f"that follow the story and emotion of the lyrics from start to finish. "
+                f"Every scene MUST have a DIFFERENT urban/nightlife/stage setting and camera angle. "
+                f"STRICTLY ZERO beaches, ZERO palms, ZERO tropical, ZERO ocean, ZERO sunny daylight. No text, no watermarks."
+            )
+            for model_id in ("gemini-flash-lite-latest", "gemini-flash-latest"):
                 try:
                     resp = client.models.generate_content(
                         model=model_id,
@@ -300,8 +390,8 @@ def _build_storyboard_prompts(title: str, theme: str, lyrics: str, num_scenes: i
                         config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.85),
                     )
                     arr = json.loads((resp.text or "").strip())
-                    if isinstance(arr, list) and len(arr) >= max(6, num_scenes // 2):
-                        cleaned = [str(x).strip() for x in arr if str(x).strip()]
+                    if isinstance(arr, list) and len(arr) >= max(4, num_scenes // 2):
+                        cleaned = [_FORBIDDEN_BEACH_RE.sub("urban night", str(x).strip()) for x in arr if str(x).strip()]
                         while len(cleaned) < num_scenes:
                             cleaned.append(CARIBBEAN_ENVIRONMENTS_16_9[len(cleaned) % len(CARIBBEAN_ENVIRONMENTS_16_9)])
                         return cleaned[:num_scenes]
@@ -320,7 +410,7 @@ def _build_storyboard_prompts(title: str, theme: str, lyrics: str, num_scenes: i
 
 
 def _render_motion_clip(img_jpg: Path, out_mp4: Path, duration: float, width: int, height: int, motion_idx: int) -> Path:
-    """Anima una escena con movimiento de cámara 30 FPS + Color Grading cálido caribeño + CRF 19."""
+    """Anima una escena con movimiento de cámara 30 FPS + Color Grading nocturno indie-rock + CRF 19."""
     frames = max(15, int(math.ceil(duration * FPS)))
     m = motion_idx % 4
     if m == 0:
@@ -353,7 +443,7 @@ def _clean_singable_lines(lyrics: str) -> List[str]:
     lines = []
     for ln in (lyrics or "").splitlines():
         s = re.sub(r"\[[^\]]*\]", "", ln).strip()
-        if len(s) >= 4 and not s.lower().startswith(("malecón", "malecon", "bpm", "key")):
+        if len(s) >= 4 and not s.lower().startswith(("beso de litio", "bpm", "key")):
             lines.append(s)
     return lines
 
@@ -485,15 +575,15 @@ def generate_malecon_thumbnail(bg_jpg: Path, title: str, out_jpg: Path) -> Path:
     im = Image.alpha_composite(im.convert("RGBA"), overlay).convert("RGB")
     draw = ImageDraw.Draw(im)
 
-    # Badge superior dorado "MALECÓN • VIDEO OFICIAL"
+    # Badge superior neón carmesí "BESO DE LITIO • VIDEO OFICIAL"
     f_badge = _get_font(28, bold=True)
-    badge_txt = "MALECÓN  •  VIDEO OFICIAL"
+    badge_txt = "BESO DE LITIO  •  VIDEO OFICIAL"
     bb = draw.textbbox((0, 0), badge_txt, font=f_badge)
     bw = (bb[2] - bb[0]) + 42
-    draw.rounded_rectangle([46, 38, 46 + bw, 88], radius=14, fill=(245, 185, 45))
-    draw.text((67, 46), badge_txt, font=f_badge, fill=(18, 22, 30))
+    draw.rounded_rectangle([46, 38, 46 + bw, 88], radius=14, fill=_CRIMSON_RGB)
+    draw.text((67, 46), badge_txt, font=f_badge, fill=(255, 255, 255))
 
-    # Título gigante con sombra cálida
+    # Título gigante con sombra dramática nocturna
     f_title = _get_font(84 if len(title) <= 18 else 66, bold=True)
     t_up = title.upper()[:34]
     tb = draw.textbbox((0, 0), t_up, font=f_title)
@@ -501,8 +591,8 @@ def generate_malecon_thumbnail(bg_jpg: Path, title: str, out_jpg: Path) -> Path:
     ty = 560
     for dx in (-4, 0, 4):
         for dy in (-4, 0, 4):
-            draw.text((tx + dx, ty + dy), t_up, font=f_title, fill=(10, 14, 22))
-    draw.text((tx, ty), t_up, font=f_title, fill=(255, 245, 210))
+            draw.text((tx + dx, ty + dy), t_up, font=f_title, fill=(8, 8, 14))
+    draw.text((tx, ty), t_up, font=f_title, fill=(255, 245, 248))
 
     im.save(out_jpg, format="JPEG", quality=93)
     return out_jpg
@@ -568,20 +658,19 @@ def produce_malecon_long_video(
     clips: List[Path] = []
     first_img: Optional[Path] = None
 
-    pexels_queries = [
-        "caribbean beach sunset ocean waves", "acoustic guitar playing sunset", "pouring hot coffee morning sunlight",
-        "couple dancing beach golden hour", "tropical palm trees ocean breeze", "friends laughing beach sunset",
-        "wooden pier turquoise sea", "beach bonfire night warm light", "colorful coastal town street",
-        "hammock tropical beach sea", "sailing boat turquoise water", "sunrise ocean waves golden",
-    ]
+    lyric_queries = _build_lyric_pexels_queries(title, theme, lyrics, num_scenes)
     _USED_PEXELS_IDS.clear()
-    logger.info("🎬 [Malecón VideoPro 16:9] Generando %d escenas reales HD + IA (%.1fs c/u) para '%s'...", num_scenes, scene_dur, title)
+    logger.info("🎬 [Beso de Litio VideoPro 16:9] Generando %d escenas reales HD + IA (%.1fs c/u) para '%s'...", num_scenes, scene_dur, title)
     for i, pr in enumerate(prompts):
         img_p = scenes_dir / f"scene_{i+1:02d}.jpg"
         clip_p = scenes_dir / f"clip_{i+1:02d}.mp4"
-        # Intentar video REAL en movimiento HD de Pexels primero (da look real de videoclip MTV/YouTube)
-        q_vid = pexels_queries[(base_seed + i) % len(pexels_queries)]
+        # Intentar video REAL en movimiento HD de Pexels alineado con la letra; reintentar con fallback rock antes de IA
+        q_vid = lyric_queries[i % len(lyric_queries)]
         real_clip = _fetch_pexels_video_clip(q_vid, clip_p, scene_dur + 0.15, 1920, 1080)
+        if not real_clip:
+            q_fb = ROCK_PEXELS_FALLBACK_QUERIES[(base_seed + i) % len(ROCK_PEXELS_FALLBACK_QUERIES)]
+            if q_fb != q_vid:
+                real_clip = _fetch_pexels_video_clip(q_fb, clip_p, scene_dur + 0.15, 1920, 1080)
         if real_clip and real_clip.is_file():
             clips.append(real_clip)
             if first_img is None:
@@ -613,16 +702,16 @@ def produce_malecon_long_video(
     f_band = _get_font(42, bold=True)
     f_song = _get_font(96 if len(title) <= 18 else 74, bold=True)
     f_sub = _get_font(28, bold=False)
-    td.rounded_rectangle([460, 340, 1460, 650], radius=28, fill=(10, 18, 28, 165), outline=(245, 195, 65, 220), width=3)
-    b_txt = "M A L E C Ó N"
+    td.rounded_rectangle([420, 340, 1500, 650], radius=28, fill=(10, 10, 18, 178), outline=(*_CRIMSON_RGB, 235), width=3)
+    b_txt = "B E S O   D E   L I T I O"
     bb = td.textbbox((0, 0), b_txt, font=f_band)
-    td.text(((1920 - (bb[2] - bb[0])) // 2, 375), b_txt, font=f_band, fill=(245, 195, 65, 255))
+    td.text(((1920 - (bb[2] - bb[0])) // 2, 375), b_txt, font=f_band, fill=(*_CRIMSON_RGB, 255))
     s_txt = title.upper()[:32]
     sb = td.textbbox((0, 0), s_txt, font=f_song)
-    td.text(((1920 - (sb[2] - sb[0])) // 2, 445), s_txt, font=f_song, fill=(255, 252, 240, 255))
-    sub_txt = "VIDEO OFICIAL  •  @MALECONOFICIAL"
+    td.text(((1920 - (sb[2] - sb[0])) // 2, 445), s_txt, font=f_song, fill=(255, 250, 252, 255))
+    sub_txt = "VIDEO OFICIAL  •  @BESODELITIOOFICIAL"
     subb = td.textbbox((0, 0), sub_txt, font=f_sub)
-    td.text(((1920 - (subb[2] - subb[0])) // 2, 575), sub_txt, font=f_sub, fill=(220, 232, 245, 235))
+    td.text(((1920 - (subb[2] - subb[0])) // 2, 575), sub_txt, font=f_sub, fill=(230, 232, 240, 235))
     title_png = scenes_dir / "title_card_16_9.png"
     title_ov.save(title_png, format="PNG")
 
@@ -656,7 +745,7 @@ def produce_malecon_long_video(
     )
 
     thumb_jpg = generate_malecon_thumbnail(first_img, title, release_dir / "3_MINIATURA_YOUTUBE_ALTO_CTR.jpg")
-    logger.info("✅ [Malecón 16:9] Listo: %s (%.1f MB)", final_mp4.name, final_mp4.stat().st_size / (1024 * 1024))
+    logger.info("✅ [Beso de Litio 16:9] Listo: %s (%.1f MB)", final_mp4.name, final_mp4.stat().st_size / (1024 * 1024))
     return {"video_16_9": final_mp4, "thumbnail": thumb_jpg}
 
 
@@ -691,17 +780,19 @@ def produce_malecon_promo_short(
     prompts = _build_storyboard_prompts(title, f"{theme} (promo clip #{variant_idx + 1})", lyrics, num_cuts)
     base_seed = int(hashlib.md5(f"{title}|short|{variant_idx}|{time.time_ns()}".encode("utf-8", errors="ignore")).hexdigest()[:8], 16) % 900000
 
-    pexels_short_q = [
-        "tropical beach sunset ocean", "acoustic guitar playing", "morning coffee sunlight",
-        "dancing beach sunset", "palm trees ocean breeze", "sunset waves golden hour",
-    ]
+    lyric_short_queries = _build_lyric_pexels_queries(title, f"{theme} (promo clip #{variant_idx + 1})", lyrics, num_cuts)
     _USED_PEXELS_IDS.clear()
     clips: List[Path] = []
     first_img: Optional[Path] = None
     for i, pr in enumerate(prompts):
         img_p = sh_dir / f"sh_{i+1:02d}.jpg"
         clip_p = sh_dir / f"sh_{i+1:02d}.mp4"
-        real_clip = _fetch_pexels_video_clip(pexels_short_q[(base_seed + i) % len(pexels_short_q)], clip_p, cut_dur + 0.1, 1080, 1920)
+        q_vid = lyric_short_queries[i % len(lyric_short_queries)]
+        real_clip = _fetch_pexels_video_clip(q_vid, clip_p, cut_dur + 0.1, 1080, 1920)
+        if not real_clip:
+            q_fb = ROCK_PEXELS_FALLBACK_QUERIES[(base_seed + i) % len(ROCK_PEXELS_FALLBACK_QUERIES)]
+            if q_fb != q_vid:
+                real_clip = _fetch_pexels_video_clip(q_fb, clip_p, cut_dur + 0.1, 1080, 1920)
         if real_clip and real_clip.is_file():
             clips.append(real_clip)
             if first_img is None:
@@ -737,16 +828,16 @@ def produce_malecon_promo_short(
     hb = od.textbbox((0, 0), hook_txt, font=f_hook)
     hw = min(980, (hb[2] - hb[0]) + 64)
     hx = (1080 - hw) // 2
-    od.rounded_rectangle([hx, 175, hx + hw, 265], radius=24, fill=(14, 22, 34, 210), outline=(245, 195, 65, 240), width=3)
-    od.text(((1080 - (hb[2] - hb[0])) // 2, 196), hook_txt, font=f_hook, fill=(255, 245, 215, 255))
+    od.rounded_rectangle([hx, 175, hx + hw, 265], radius=24, fill=(10, 10, 18, 218), outline=(*_CRIMSON_RGB, 235), width=3)
+    od.text(((1080 - (hb[2] - hb[0])) // 2, 196), hook_txt, font=f_hook, fill=(255, 245, 248, 255))
 
     # Tarjeta inferior CTA
-    cta_txt = f"🎵 '{title}' completa en @MaleconOficial"[:48]
+    cta_txt = f"⚡ '{title}' completa en @BesoDeLitioOficial"[:52]
     cb = od.textbbox((0, 0), cta_txt, font=f_cta)
     cw = min(980, (cb[2] - cb[0]) + 56)
     cx = (1080 - cw) // 2
-    od.rounded_rectangle([cx, 1620, cx + cw, 1692], radius=20, fill=(245, 185, 45, 235))
-    od.text(((1080 - (cb[2] - cb[0])) // 2, 1636), cta_txt, font=f_cta, fill=(18, 22, 30, 255))
+    od.rounded_rectangle([cx, 1620, cx + cw, 1692], radius=20, fill=(*_CRIMSON_RGB, 235))
+    od.text(((1080 - (cb[2] - cb[0])) // 2, 1636), cta_txt, font=f_cta, fill=(255, 255, 255, 255))
 
     ov_png = sh_dir / "promo_overlay.png"
     ov.save(ov_png, format="PNG")
@@ -779,5 +870,5 @@ def produce_malecon_promo_short(
         check=True, timeout=240,
     )
     thumb_jpg = generate_malecon_thumbnail(first_img, title, sh_dir / "thumb_short.jpg")
-    logger.info("✅ [Malecón Short 9:16 v%d] Listo: %s (%.1f MB)", variant_idx, out_short.name, out_short.stat().st_size / (1024 * 1024))
+    logger.info("✅ [Beso de Litio Short 9:16 v%d] Listo: %s (%.1f MB)", variant_idx, out_short.name, out_short.stat().st_size / (1024 * 1024))
     return {"video_9_16": out_short, "thumbnail": thumb_jpg, "hook": hook_txt, "start_sec": round(start_sec, 1)}
