@@ -396,7 +396,10 @@ def main() -> None:
         yt_desc = (
             f"⚡🎸 '{title}' — Nuevo lanzamiento oficial de BESO DE LITIO.\n{theme}\n\n"
             f"🔔 Suscríbete a @BesoDeLitioOficial para nuevo Indie Rock / Pop-Punk cada semana.\n\n"
+            f"🎸 Guitarras, vinilos y audífonos de estudio (eBay):\n"
+            f"👉 https://www.ebay.com/sch/i.html?_nkw=electric+guitar+studio+headphones&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338932253&customid=beso-de-litio&toolid=10001&mkevt=1\n\n"
             f"📝 LETRA:\n{lyrics[:2200]}\n\n"
+            f"Aviso: Al hacer clic en enlaces de eBay en esta descripción y realizar una compra, este canal puede recibir una comisión mediante eBay Partner Network (sin costo adicional para ti).\n\n"
             f"#BesoDeLitio #RockEnEspanol #IndieRock #PopPunk #GarageRock #RockVenezolano"
         )
         yt_url = _upload_to_youtube(video_file, yt_title, yt_desc, tags, thumb_file if thumb_file.is_file() else None, privacy=args.privacy, is_short=False) if args.upload_youtube else ""
