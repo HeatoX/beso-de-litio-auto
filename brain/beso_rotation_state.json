@@ -4,7 +4,8 @@
     "Beso de Litio",
     "Resaca de Domingo",
     "Taxi a las Cuatro",
-    "No Te Hagas La Santa"
+    "No Te Hagas La Santa",
+    "Diez Minutos en el VIP"
   ],
   "promo_counts": {
     "Resaca de Domingo": 3,
@@ -16,7 +17,8 @@
     "Beso de Litio": "https://youtu.be/Xjar4crR3sk",
     "Resaca de Domingo": "https://youtu.be/YOPALKUD9jU",
     "Taxi a las Cuatro": "https://youtu.be/g_FBx8h16DQ",
-    "No Te Hagas La Santa": "https://youtu.be/rzeKIR6POjc"
+    "No Te Hagas La Santa": "https://youtu.be/rzeKIR6POjc",
+    "Diez Minutos en el VIP": "https://youtu.be/GsfJwaiaUag"
   },
   "history": [
     {
@@ -90,6 +92,12 @@
       "mode": "short",
       "title": "No Te Hagas La Santa",
       "youtube": "https://youtube.com/shorts/VohDo5vRqXA"
+    },
+    {
+      "date": "2026-12-31T23:10:12",
+      "mode": "cancion",
+      "title": "Diez Minutos en el VIP",
+      "youtube": "https://youtu.be/GsfJwaiaUag"
     }
   ]
 }
