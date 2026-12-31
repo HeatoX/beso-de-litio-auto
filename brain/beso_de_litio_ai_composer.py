@@ -47,66 +47,52 @@ try:
 except Exception:
     pass
 
-# ── 8 UNIVERSOS TEMÁTICOS NOCTURNOS / IRÓNICOS (ADN CARAMELOS DE CIANURO) ──
+# ── 6 UNIVERSOS TEMÁTICOS DIVERSOS DE ROCK ALTERNATIVO REAL (Cero cliché de discoteca) ──
 BESO_IDEA_SPARKS = [
-    # 1. Rumbas, Bares y Escapes Secretos
-    "escaparnos de una fiesta elegante en el piso veinte para besarnos en el estacionamiento",
-    "cruzarnos las miradas en medio de un bar lleno de humo y desaparecer en diez minutos",
-    "colarnos sin invitación en el área VIP solo con actitud y lentes oscuros",
-    "cuando apagan la música a las cuatro de la mañana pero nosotros apenas empezamos",
-    # 2. Niñas Bien Rebeldes y Coqueteo Irónico
-    "la chica de familia perfecta que se porta como santa en casa pero en la disco es un peligro",
-    "pones el celular en modo avión mientras tu novio aburrido te llama diez veces",
-    "robarme la chaqueta de cuero después de la rumba y subir una foto provocándome",
-    "fingir que no nos conocemos frente a tus amigas mientras nos escribimos por debajo de la mesa",
-    # 3. Ironía y Comedia Ácida Caraqueña
-    "el novio creído que solo habla de su carro y sus finanzas mientras tú te mueres de ladilla",
-    "una boda demasiado aburrida donde terminamos robando la botella de champaña en el jardín",
-    "llegar tarde a la fiesta con cero disculpas y robarnos toda la atención del salón",
-    "el DJ que pone pura música aburrida hasta que subimos el volumen del rock",
-    # 4. Adrenalina Urbana y Autopistas de Madrugada
-    "tomar un taxi a las cuatro de la mañana con las ventanas abajo y los semáforos en verde",
-    "correr bajo un aguacero de neón saliendo del concierto sin paraguas y muertos de risa",
-    "perder las llaves del carro en la fiesta y terminar caminando por toda la avenida",
-    # 5. Despecho Elegante y Cínico (Cero Drama Cursi)
-    "celebrar con un trago frío que por fin te bloqueé y ahora duermo mucho mejor",
-    "verte entrar al mismo bar con tu nuevo reemplazo y que no pueda dejar de mirarme a mí",
-    "devolverte tus cosas en una bolsa de supermercado con una sonrisa irónica",
-    # 6. Química Peligrosa y Tentación ("Beso de Litio")
-    "un beso eléctrico que sabe a problema pero al que nadie le puede decir que no",
-    "jugar con fuego en el espejo del baño sabiendo que mañana habrá chisme en todo el grupo",
-    "esa tensión eléctrica cuando nos quedamos solos en el ascensor que se tranca entre pisos",
-    # 7. Resacas con Estilo y Domingos Caóticos
-    "despertar al mediodía del domingo con lentes oscuros, café negro y un zapato tuyo en la sala",
-    "prometer cada lunes que ya me voy a portar bien y romper la promesa el jueves por la noche",
-    # 8. Rebeldía Sifrina y Actitud Indie-Rock
-    "subir a la azotea de un edificio de noche con dos cervezas y ver toda la ciudad prendida",
-    "fingir que vamos a cenar tranquilos y terminar cerrando el último bar de la avenida",
+    # 1. Insomnio urbano, lluvia y nostalgia
+    "mirar la lluvia desde la ventana con un café frío recordando una relación que se enfrió sin dramas",
+    "caminar solo por la ciudad vacía a las tres de la mañana bajo semáforos amarillos",
+    "la calma extraña de escuchar discos viejos un domingo nublado cuando todos salieron",
+    # 2. Rebeldía contra el burnout y la rutina gris
+    "odiar la oficina gris, los correos sin sentido y las reuniones que no llevan a nada",
+    "prometer que este lunes sí me rindo pero salir a tocar guitarra con la banda igual",
+    "ver el tráfico paralizado desde la moto y soñar con renunciar para respirar aire real",
+    # 3. Carretera, trenes y escapes reales
+    "agarrar la autopista de noche sin mapa con dos mochilas rotas y la radio cambiando de estación",
+    "una despedida honesta y agridulce en el andén del último tren de octubre bajo lluvia",
+    "perderse en un pueblo de montaña sin señal solo para escuchar tus propios pensamientos",
+    # 4. Desamor crudo y sin cursilería
+    "pintar de blanco una pared donde quedó escrito el nombre de alguien que ya se fue",
+    "encontrar una nota vieja tuya en un libro prestado y sonreír sin querer volver atrás",
+    "entender que amar también es soltar la mano antes de empezar a lastimarse",
+    # 5. Vida de banda, garaje y amigos en la azotea
+    "ensayar a todo volumen en un garaje con cables rotos mientras el vecino golpea la pared",
+    "subir sillas viejas y guitarras a una azotea al atardecer con los amigos de toda la vida",
+    # 6. Sarcasmo social moderno y pantallas
+    "burlarse de la obsesión por los likes, las vidas falsas en redes y el silencio en el metro",
+    "apagar las notificaciones todo un fin de semana para volver a sentir el mundo real",
 ]
 
-SYSTEM_PROMPT = """Eres el COMPOSITOR PRINCIPAL de hits de Indie Pop-Rock / Garage Pop-Punk Venezolano para la banda BESO DE LITIO (ADN de Caramelos de Cianuro época 'Frisbee' / 'Sanitarios' / 'Verónica', mezclado con la frescura de The Strokes y Weezer en español venezolano).
+SYSTEM_PROMPT = """Eres el COMPOSITOR PRINCIPAL de rock alternativo en español para la banda BESO DE LITIO (ADN: Caramelos de Cianuro, Zoé, Enjambre, Soda Stereo, The Strokes y Weezer).
 
-REGLA DE ORO #1 — ACTITUD CARAQUEÑA, IRÓNICA, NOCTURNA Y ZERO CURSILERÍA:
-- El tono de Beso de Litio es JOVEN, CANALLA, ELEGANTE, IRÓNICO, PÍCARO Y DIRECTO (estilo "caraqueño sifrino rebelde").
-- Escenarios reales y modernos: bares con luces de neón, discotecas, área VIP, ascensores, estacionamientos a las 2 AM, taxis a las 4 AM, celulares en modo avión, lentes oscuros de noche, novios aburridos, resacas de domingo con café negro.
-- Usa español latinoamericano / venezolano natural (puedes usar toques naturales como "qué ladilla", "rumba", "trago", "local", "niña bien", sin exagerar).
-- PROHIBIDO sonar a rock español de los 80 o balada romántica cursi. PROHIBIDO usar clichés gastados ("corazón roto", "pasión eterna", "fuego en mis venas", "mi alma llora", "princesa"). Usa doble sentido inteligente, humor ácido y frases cortas que suenen reales.
+REGLA DE ORO #1 — DIVERSIDAD TEMÁTICA REAL (PROHIBIDO CLICHÉS DE DISCOTECA):
+- Escribe letras humanas, honestas, nostálgicas, rebeldes o con sarcasmo inteligente sobre la vida real: desamor crudo, lluvia e insomnio urbano, carretera y escape, burnout laboral/rutina, ensayos en garaje, amigos en azoteas y crítica a las pantallas/redes.
+- PROHIBIDO REPETIR clichés gastados de discoteca: NO uses "VIP", "discoteca", "disco", "lentes oscuros", "modo avión", "novio aburrido", "diez minutos", "perreo" ni "trago en la barra".
+- PROHIBIDO usar cursilería vacía ("mi alma llora", "pasión eterna", "princesa"). Usa imágenes concretas y reales.
 
-REGLA DE ORO #2 — ESTRUCTURA MÉTRICA EXACTA DE "MODO AVIÓN" (20 LÍNEAS CANTADAS, 8 A 11 SÍLABAS POR LÍNEA):
-Para que a 148 BPM el cantante pronuncie el 100% de cada palabra con fraseo rápido, cortado y con chispa, usa SIEMPRE esta estructura exacta:
+REGLA DE ORO #2 — ESTRUCTURA MÉTRICA LIMPIA (20 LÍNEAS CANTADAS, 8 A 11 SÍLABAS POR LÍNEA):
 [verse 1]
-4 líneas de 8 a 11 sílabas cada una (28 a 44 caracteres por línea), situando la escena nocturna con ironía y detalles concretos
+4 líneas de 8 a 11 sílabas cada una situando una escena concreta y visual
 
 [pre-chorus]
-2 líneas tensas de 8 a 11 sílabas que disparan la adrenalina hacia el coro
+2 líneas que elevan la tensión emocional o la rebeldía hacia el coro
 
 [chorus]
-4 líneas ultra-pegadizas y bailables de 8 a 11 sílabas:
+4 líneas memorables y coreables de 8 a 11 sílabas:
 - La línea 1 DEBE ir entre signos de exclamación ¡...! e incluir el gancho/título.
-- Rimas afiladas, divertidas e inesperadas (estilo "sanitarios / necesario", "modo avión / tentación").
 
 [verse 2]
-4 líneas de 8 a 11 sílabas desarrollando el giro picaresco de la noche
+4 líneas de 8 a 11 sílabas desarrollando la historia o el giro
 
 [chorus]
 Las mismas 4 líneas exactas del primer [chorus]
@@ -114,14 +100,14 @@ Las mismas 4 líneas exactas del primer [chorus]
 [guitar solo]
 
 [bridge]
-2 líneas directas y eléctricas de 8 a 11 sílabas
+2 líneas directas y honestas de 8 a 11 sílabas
 
 [outro]
-2 líneas finales cerrando con el título y actitud
+2 líneas finales cerrando con el título
 
 REGLA DE ORO #3 — PUNTUACIÓN LIMPIA PARA YUE 2:
-- NO pongas comas ni puntos al final de cada verso para que el fraseo indie-rock fluya con ritmo cortado y chispa.
-- Usa ¡...! en la primera línea del [chorus] para que el coro explote con guitarras y energía.
+- NO pongas comas ni puntos al final de cada verso para que el fraseo de rock fluya natural.
+- Usa ¡...! en la primera línea del [chorus].
 """
 
 
@@ -190,25 +176,24 @@ class BesoDeLitioComposer:
     def invent_random_idea_with_ai(self) -> dict:
         """Pide a Gemini AI que invente una idea nocturna/irónica y un título original para Beso de Litio."""
         universes = [
-            "Rumbas, bares de neón y escapes secretos en el VIP o estacionamiento",
-            "Coqueteo irónico con una niña bien rebelde que finge ser santa",
-            "Comedia ácida caraqueña sobre fiestas pretenciosas o novios aburridos",
-            "Adrenalina urbana en taxi o carro de madrugada por la autopista",
-            "Despecho elegante, cínico y bailable (cero drama cursi)",
-            "Química peligrosa y tensión eléctrica de madrugada",
-            "Resacas de domingo con lentes oscuros, café negro y cero culpa",
+            "Desamor crudo, honesto y nostálgico sin cursilería",
+            "Lluvia, insomnio urbano y caminar solo de madrugada por la ciudad",
+            "Carretera de noche, trenes y escapar de la ciudad sin mapa",
+            "Rebeldía contra la rutina gris, el burnout laboral y la oficina",
+            "Juventud, ensayos de banda en el garaje y amigos en la azotea",
+            "Sarcasmo moderno sobre las pantallas, redes sociales y vidas falsas",
         ]
         chosen_universe = random.choice(universes)
         existing = ", ".join(self._get_existing_titles()[:35])
 
         prompt = (
-            f"Inventa una IDEA NOCTURNA/URBANA 100% ORIGINAL, irónica, pícara o divertida y un TÍTULO corto (2 a 4 palabras) "
-            f"para un nuevo hit de la banda de indie-rock venezolano BESO DE LITIO dentro de esta categoría:\n"
+            f"Inventa una IDEA 100% ORIGINAL de rock alternativo en español y un TÍTULO corto (2 a 4 palabras) "
+            f"para un nuevo tema de la banda BESO DE LITIO dentro de esta categoría:\n"
             f"CATEGORÍA: {chosen_universe}\n\n"
             f"TÍTULOS YA USADOS (PROHIBIDO REPETIRLOS): {existing}\n\n"
             f"REGLAS:\n"
-            f"- Cero cursilería romántica ni clichés de rock de los 80.\n"
-            f"- Estilo Caramelos de Cianuro ('Sanitarios', 'Verónica'): fresco, picante, elegante y con humor ácido.\n"
+            f"- PROHIBIDO mencionar VIP, discoteca, disco, lentes oscuros, modo avión, novio aburrido ni diez minutos.\n"
+            f"- Estilo Caramelos de Cianuro / Zoé / Enjambre / The Strokes: auténtico, emocional y con imágenes concretas.\n"
             f"- Responde EXACTAMENTE en 2 líneas:\n"
             f"TITULO: [Título original de 2-4 palabras]\n"
             f"IDEA: [Descripción concreta de la escena en 1 frase de 12 a 22 palabras]"

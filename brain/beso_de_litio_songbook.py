@@ -332,4 +332,425 @@ El domingo es nuestro para descansar
 Resaca de domingo con lentes de sol
 ¡Un café bien negro y sube el rock and roll!"""
     },
+    # ── VOL. 2: 10 CANCIONES DIVERSAS DE ROCK ALTERNATIVO REAL (Cero disco / VIP / lentes) ──
+    {
+        "title": "Café Frío en la Ventana",
+        "fresh_rock": True,
+        "theme": "Insomnio urbano y nostalgia honesta mirando la lluvia desde el apartamento al amanecer",
+        "lyrics": """[verse 1]
+La lluvia golpea el vidrio del balcón
+El reloj avanza sin pedir perdón
+Quedó tu suéter gris sobre el sillón
+Y una taza fría frente al televisor
+
+[pre-chorus]
+No sé si extraño lo que fuimos ayer
+O el silencio suave antes de amanecer
+
+[chorus]
+¡Café frío en la ventana y la ciudad!
+Se apaga el miedo cuando empieza a llover más
+Guardo tu risa en una vieja canción
+Mientras el cielo cambia lento de color
+
+[verse 2]
+Suenan los carros lejos por la avenida
+Buscando calma donde nunca la había
+Escribo notas que no voy a mandar
+Porque hay recuerdos que es mejor soltar
+
+[chorus]
+¡Café frío en la ventana y la ciudad!
+Se apaga el miedo cuando empieza a llover más
+Guardo tu risa en una vieja canción
+Mientras el cielo cambia lento de color
+
+[guitar solo]
+
+[bridge]
+Si vuelves un martes no toques la puerta
+Deja que el tiempo cierre bien la cuenta
+
+[outro]
+Café frío en la ventana al despertar
+¡Y otra mañana que aprendo a respirar!"""
+    },
+    {
+        "title": "Lunes Sin Frenar",
+        "fresh_rock": True,
+        "theme": "Rebeldía cruda contra el burnout laboral, jefes grises y la rutina repetitiva de oficina",
+        "lyrics": """[verse 1]
+Suena la alarma a las seis y diez
+Otra camisa que no quiero poner
+Cuarenta correos hablando de ayer
+Y un jefe que nunca te escucha bien
+
+[pre-chorus]
+La vida no cabe en una hoja gris
+Nadie te paga por poder ser feliz
+
+[chorus]
+¡Lunes sin frenar y rompe el reloj!
+Sube la guitarra y apaga el dolor
+Que se queden ellos con su reunión
+Yo me llevo el viento y la canción
+
+[verse 2]
+El tráfico tranca toda la ciudad
+Gente cansada de tanto esperar
+Miro el espejo y vuelvo a reír
+Porque esta semana no me voy a rendir
+
+[chorus]
+¡Lunes sin frenar y rompe el reloj!
+Sube la guitarra y apaga el dolor
+Que se queden ellos con su reunión
+Yo me llevo el viento y la canción
+
+[guitar solo]
+
+[bridge]
+Mañana renuncio al ruido mental
+Y prendo el motor para respirar
+
+[outro]
+Lunes sin frenar hasta el final
+¡Rompe la rutina y sal a volar!"""
+    },
+    {
+        "title": "Autopista Sin Mapa",
+        "fresh_rock": True,
+        "theme": "Escape en carretera de noche con ventanas abajo dejando atrás las deudas y el pasado",
+        "lyrics": """[verse 1]
+Cargamos el tanque con poco efectivo
+Dos mochilas rotas y un plan furtivo
+Las luces del pueblo se quedan atrás
+El cielo abierto nos enseña paz
+
+[pre-chorus]
+No hace falta ruta ni explicación
+Solo una guitarra y buena dirección
+
+[chorus]
+¡Autopista sin mapa hacia el mar!
+Sin nadie que diga dónde hay que doblar
+Quema el pasado en el retrovisor
+Que la libertad no pide favor
+
+[verse 2]
+Cambia la radio en cada estación
+El viento nos canta en la habitación
+Sin jefes sin prisas sin miedo al error
+La noche en carretera sabe mucho mejor
+
+[chorus]
+¡Autopista sin mapa hacia el mar!
+Sin nadie que diga dónde hay que doblar
+Quema el pasado en el retrovisor
+Que la libertad no pide favor
+
+[guitar solo]
+
+[bridge]
+Si se acaba la gasolina aquí
+Nos quedamos mirando el cielo sin fin
+
+[outro]
+Autopista sin mapa hasta el sol
+¡Cero fronteras y puro rock and roll!"""
+    },
+    {
+        "title": "Tu Nombre en la Pared",
+        "fresh_rock": True,
+        "theme": "Desamor crudo y honesto frente a una pared llena de recuerdos sin cursilería",
+        "lyrics": """[verse 1]
+Quedó tu firma en la pared del salón
+Tachada a medias con un marcador
+Las cajas vacías junto al corredor
+Y un disco rayado girando peor
+
+[pre-chorus]
+No te culpo a ti ni me culpo a mí
+Solo nos cansamos de fingir así
+
+[chorus]
+¡Tu nombre en la pared no vuelve a doler!
+Pintamos de blanco el humo de ayer
+Las grietas del cuarto hablan de verdad
+Lo que se rompe no se vuelve a armar
+
+[verse 2]
+Pasé por la esquina donde solías leer
+Todo cambió pero el café sabe bien
+Ahora camino sin mirar el reloj
+Aprendí a quererme con menos rencor
+
+[chorus]
+¡Tu nombre en la pared no vuelve a doler!
+Pintamos de blanco el humo de ayer
+Las grietas del cuarto hablan de verdad
+Lo que se rompe no se vuelve a armar
+
+[guitar solo]
+
+[bridge]
+Que guarde el recuerdo quien quiera sufrir
+Yo abro la puerta y vuelvo a salir
+
+[outro]
+Tu nombre en la pared ya se borró
+¡Y en esta casa respiro mejor!"""
+    },
+    {
+        "title": "Ruido en el Garaje",
+        "fresh_rock": True,
+        "theme": "Himno de banda joven ensayando con amplificadores viejos y vecinos quejándose",
+        "lyrics": """[verse 1]
+Cables en el piso y un amplificador
+La batería suena con puro calor
+El vecino grita que bajemos ya
+Pero este acorde no va a parar
+
+[pre-chorus]
+No tenemos fama ni contrato aún
+Pero cuando tocamos se enciende la luz
+
+[chorus]
+¡Ruido en el garaje hasta temblar!
+Cuatro acordes crudos para gritar
+Sin pistas falsas ni miedo a fallar
+Esta es la banda que viene a quedar
+
+[verse 2]
+Se rompe una cuerda y seguimos igual
+Con cintas viejas en el pedal
+Risas cansadas al anochecer
+Y mil canciones aún por hacer
+
+[chorus]
+¡Ruido en el garaje hasta temblar!
+Cuatro acordes crudos para gritar
+Sin pistas falsas ni miedo a fallar
+Esta es la banda que viene a quedar
+
+[guitar solo]
+
+[bridge]
+Que digan afuera que es mucho ruido
+Para nosotros es estar vivos
+
+[outro]
+Ruido en el garaje sin bajar
+¡Que todo el barrio aprenda a escuchar!"""
+    },
+    {
+        "title": "Nubes de Asfalto",
+        "fresh_rock": True,
+        "theme": "Melancolía urbana caminando bajo cielo gris recordando promesas de juventud",
+        "lyrics": """[verse 1]
+El cielo de plomo amenaza con caer
+Las hojas secas crujen bajo mi pie
+Prometimos irnos antes de envejecer
+Y aquí seguimos buscando qué hacer
+
+[pre-chorus]
+El tiempo no avisa cuando va a cambiar
+Se lleva los años como el viento al mar
+
+[chorus]
+¡Nubes de asfalto sobre la ciudad!
+Guardan las promesas que no volverán
+Pero en cada paso queda la señal
+De que aún soñamos con un mundo real
+
+[verse 2]
+La vieja escuela ya cerró su portón
+Quedaron ecos de nuestra canción
+Amigos lejos en otro país
+Que aún nos recuerdan bajo un cielo gris
+
+[chorus]
+¡Nubes de asfalto sobre la ciudad!
+Guardan las promesas que no volverán
+Pero en cada paso queda la señal
+De que aún soñamos con un mundo real
+
+[guitar solo]
+
+[bridge]
+Aunque cambien los nombres y el lugar
+Las raíces no se pueden arrancar
+
+[outro]
+Nubes de asfalto y calma al andar
+¡Mañana el cielo vuelve a aclarar!"""
+    },
+    {
+        "title": "Cero Notificaciones",
+        "fresh_rock": True,
+        "theme": "Sarcasmo moderno sobre la adicción a las pantallas y volver a vivir de verdad",
+        "lyrics": """[verse 1]
+Todos miran abajo en el vagón
+Cien vidas falsas en una pantalla azul
+La gente sonríe para el feed del día
+Mientras por dentro se muere la vida
+
+[pre-chorus]
+Vendes tu calma por un corazón
+Y nadie escucha tu propia voz
+
+[chorus]
+¡Cero notificaciones por hoy!
+Apaga la red y mira dónde estoy
+Prefiero el golpe del aire real
+Que mil mentiras en la red social
+
+[verse 2]
+Fotos perfectas de un almuerzo frío
+Likes vacíos llenando el vacío
+Sal a la calle y pierde el control
+Sin cámara lista frente al sol
+
+[chorus]
+¡Cero notificaciones por hoy!
+Apaga la red y mira dónde estoy
+Prefiero el golpe del aire real
+Que mil mentiras en la red social
+
+[guitar solo]
+
+[bridge]
+Que sigan contando seguidores allá
+La vida real nunca se va a pausar
+
+[outro]
+Cero notificaciones y libertad
+¡Despierta el mundo de verdad!"""
+    },
+    {
+        "title": "Último Tren de Octubre",
+        "fresh_rock": True,
+        "theme": "Despedida agridulce en una estación de tren bajo la lluvia fría",
+        "lyrics": """[verse 1]
+El altavoz anuncia el último tren
+Tu maleta pesa más que el ayer
+Llueve despacio sobre el andén
+Y no encontramos palabras para bien
+
+[pre-chorus]
+El vidrio frío separa la piel
+Dos caminos largos bajo el mismo riel
+
+[chorus]
+¡Último tren de octubre hacia el sur!
+Se lleva tu sombra y deja quietud
+Prometo no mirar atrás al partir
+Aunque me duela tener que seguir
+
+[verse 2]
+La luz amarilla se pierde al doblar
+Quedan mis pasos sobre el agua al andar
+A veces amar también es soltar
+Y dejar que el otro pueda volar
+
+[chorus]
+¡Último tren de octubre hacia el sur!
+Se lleva tu sombra y deja quietud
+Prometo no mirar atrás al partir
+Aunque me duela tener que seguir
+
+[guitar solo]
+
+[bridge]
+Si en otro otoño nos cruza el azar
+Sabremos sonreír sin reclamar
+
+[outro]
+Último tren de octubre y el adiós
+¡Se apaga el silbato entre los dos!"""
+    },
+    {
+        "title": "Verano en la Azotea",
+        "fresh_rock": True,
+        "theme": "Juventud, guitarras y atardecer dorado con amigos sobre los edificios",
+        "lyrics": """[verse 1]
+Subimos cajas y un viejo sillón
+Se tiñe el cielo de rojo y carbón
+Sin plata sobrada pero con humor
+El viento fresco nos cura el dolor
+
+[pre-chorus]
+La tarde entera parece parar
+Cuando empezamos todos a cantar
+
+[chorus]
+¡Verano en la azotea junto a ti!
+Se ven las luces prenderse por mil
+Guitarras sueltas y risas al fin
+Este momento no tiene su fin
+
+[verse 2]
+Contamos planes que vamos a cumplir
+Y mil errores que nos hacen reír
+No importa dónde estemos mañana al partir
+Esta terraza nos vuelve a unir
+
+[chorus]
+¡Verano en la azotea junto a ti!
+Se ven las luces prenderse por mil
+Guitarras sueltas y risas al fin
+Este momento no tiene su fin
+
+[guitar solo]
+
+[bridge]
+Brindamos alto por lo que vendrá
+Y por los amigos que siempre están
+
+[outro]
+Verano en la azotea al caer el sol
+¡Guarda esta tarde en tu corazón!"""
+    },
+    {
+        "title": "Fantasmas de Neón",
+        "fresh_rock": True,
+        "theme": "Caminar solo por la ciudad vacía a las 3 AM recordando un viejo amor",
+        "lyrics": """[verse 1]
+Camino solo a las tres por la vía
+Los semáforos parpadean sin compañía
+El eco repite tu forma de hablar
+En cada esquina que vuelvo a cruzar
+
+[pre-chorus]
+La ciudad dormida parece entender
+Por qué esta noche no quiero volver
+
+[chorus]
+¡Fantasmas de neón bajo el farol!
+Siguen mis pasos buscando tu voz
+No quiero dramas ni falsa ilusión
+Solo silencio en mi habitación
+
+[verse 2]
+Pasa un camión lavando la acera
+Se lleva el humo de aquella primavera
+Mañana el ruido lo vuelve a cubrir
+Y encuentro calma para seguir
+
+[chorus]
+¡Fantasmas de neón bajo el farol!
+Siguen mis pasos buscando tu voz
+No quiero dramas ni falsa ilusión
+Solo silencio en mi habitación
+
+[guitar solo]
+
+[bridge]
+Se apagan los letreros uno por uno
+Y dejo el pasado fuera de turno
+
+[outro]
+Fantasmas de neón al amanecer
+¡Hoy ya no vuelven a aparecer!"""
+    },
 ]

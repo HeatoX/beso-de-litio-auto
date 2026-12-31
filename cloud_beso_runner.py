@@ -117,7 +117,9 @@ def _pick_fresh_song(state: Dict[str, Any], forced_title: str = "") -> Dict[str,
     existing = list(state.get("used_songs", [])) + list(state.get("published_youtube_titles", []))
     unused = [s for s in BESO_DE_LITIO_SONGS if not _is_song_published(s["title"], existing)]
     if unused:
-        return {**BESO_DE_LITIO_PROFILE, **random.choice(unused)}
+        # Priorizar primero el lote nuevo de rock diverso (fresh_rock=True) para salir del ciclo de discoteca
+        fresh_pool = [s for s in unused if s.get("fresh_rock")]
+        return {**BESO_DE_LITIO_PROFILE, **random.choice(fresh_pool or unused)}
     try:
         from brain.beso_de_litio_ai_composer import generate_beso_de_litio_song_with_gemini
         ns = generate_beso_de_litio_song_with_gemini()

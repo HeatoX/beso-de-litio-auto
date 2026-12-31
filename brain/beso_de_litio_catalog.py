@@ -14,19 +14,19 @@ import unicodedata
 
 BESO_DE_LITIO_PROFILE = {
     "band_name": "Beso de Litio",
-    "genre": "2002 Energetic Indie Pop-Punk / Garage Pop-Rock Venezolano",
-    "bpm": 148,
-    "tuning": "A Major",
-    "key": "A Major",
-    "groove": "indie_garage_caracas",
-    "groove_name": "Indie Pop-Punk / Garage Rock Caracas (Fórmula Modo Avión)",
-    "feel": "snappy crunchy overdriven indie electric guitar riffing with punchy rhythmic drive and explosive bright powerchord chorus, fast bouncy picked electric bassline, tight adrenaline-pumping live rock drums",
+    "genre": "Latin Alternative Indie Rock / Post-Punk / Garage Rock Venezolano",
+    "bpm": 128,
+    "tuning": "B Minor",
+    "key": "B Minor",
+    "groove": "indie_alt_caracas",
+    "groove_name": "Latin Alternative Indie Rock (Caramelos / Zoé / The Strokes)",
+    "feel": "warm overdriven Telecaster and Jazzmaster electric guitars, driving melodic picked bassline, crisp acoustic live rock drum kit across 116-146 BPM",
     "style_prompt": (
-        "2002 Energetic Indie Pop-Punk, Upbeat Garage Pop-Rock, Dance-Punk Revival, 148 BPM, A Major, "
-        "snappy crunchy overdriven indie electric guitar riffing with punchy rhythmic drive and explosive bright powerchord chorus like The Strokes and Weezer, "
-        "fast bouncy picked electric bassline and tight adrenaline-pumping live rock drums with crisp snare and energetic open hi-hats, "
-        "youthful slightly nasal charismatic male indie-rock vocalist singing in Venezuelan South American Spanish with fast rhythmic snappy phrasing, playful sarcastic preppy Caracas swagger, "
-        "tight punchy vocal delivery with zero slow ballad notes, zero 80s rock, zero raspy screaming, electric party nightlife spark, infectious gang-vocal hook in chorus"
+        "Latin Alternative Indie Rock, Garage Rock Revival, 128 BPM, B Minor, "
+        "warm overdriven Fender Telecaster and Jazzmaster electric guitars with melodic riffs and punchy live rock chorus like Caramelos de Cianuro, Zoe, Enjambre, and The Strokes, "
+        "raw picked electric bassline and crisp acoustic live rock drum kit with expressive snare and cymbal crashes, "
+        "youthful charismatic male Latin indie-rock vocalist singing in natural Venezuelan South American Spanish with emotional melodic phrasing, "
+        "authentic live band studio warmth, zero disco, zero EDM, zero dance-pop club beats, zero four-on-the-floor nightclub synth, zero 80s hair metal"
     ),
     "is_acoustic_latin": False,
     "is_beso_de_litio": True,

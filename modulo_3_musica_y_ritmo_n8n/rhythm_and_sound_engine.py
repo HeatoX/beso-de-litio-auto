@@ -174,111 +174,129 @@ VITAMINA_SOL_REF_WAV = os.path.join(
     ROOT_DIR, "musica para subir a youtube", "MALECON_Lanzamiento_039_Vitamina_Sol", "4_AUDIO_MASTER_ESTUDIO.wav"
 )
 
-# ── ADN EXACTO INMUTABLE DE BESO DE LITIO (Fórmula "Modo Avión" • 148 BPM • Indie Pop-Punk / Garage Rock Caracas) ──
+# ── ADN REAL DE BESO DE LITIO (Latin Alternative / Indie Rock • 116-146 BPM • Cero discoteca) ──
 BESO_DE_LITIO_MASTER_PROMPT = (
-    "2002 Energetic Indie Pop-Punk, Upbeat Garage Pop-Rock, Dance-Punk Revival, 148 BPM, A Major, "
-    "snappy crunchy overdriven indie electric guitar riffing with punchy rhythmic drive and explosive bright powerchord chorus like The Strokes and Weezer, "
-    "fast bouncy picked electric bassline and tight adrenaline-pumping live rock drums with crisp snare and energetic open hi-hats, "
-    "youthful slightly nasal charismatic male indie-rock vocalist singing in Venezuelan South American Spanish with fast rhythmic snappy phrasing, playful sarcastic preppy Caracas swagger, "
-    "tight punchy vocal delivery with zero slow ballad notes, zero 80s rock, zero raspy screaming, electric party nightlife spark, infectious gang-vocal hook in chorus"
+    "Latin Alternative Indie Rock, Garage Rock Revival, 128 BPM, B Minor, "
+    "warm overdriven Fender Telecaster and Jazzmaster electric guitars with melodic riffs and punchy live rock chorus like Caramelos de Cianuro, Zoe, Enjambre, and The Strokes, "
+    "raw picked electric bassline and crisp acoustic live rock drum kit with expressive snare and cymbal crashes, "
+    "youthful charismatic male Latin indie-rock vocalist singing in natural Venezuelan South American Spanish with emotional melodic phrasing, "
+    "authentic live band studio warmth, zero disco, zero EDM, zero dance-pop club beats, zero four-on-the-floor nightclub synth, zero 80s hair metal"
 )
 
 BESO_DE_LITIO_ARRANGEMENT_VARIATIONS = [
+    # melodic_indie (116-122 BPM) — Zoé / Enjambre / Soda Stereo feel
     {
-        "bpm": 148,
-        "key": "A Major",
-        "mood": "party",
-        "intro_style": "snappy crunchy overdriven indie electric guitar lead riff opening into punchy live rock drums, fast bouncy picked electric bassline, and explosive bright powerchord chorus",
+        "bpm": 116,
+        "key": "D Major",
+        "mood": "melodic_indie",
+        "subgenre": "Atmospheric Latin Indie Rock, Dreamy Alternative Rock",
+        "intro_style": "shimmering chorus-drenched electric guitar arpeggio intro opening into warm melodic rock drums, deep rounded bassline, and soaring anthemic indie chorus",
     },
     {
-        "bpm": 146,
+        "bpm": 119,
         "key": "G Major",
-        "mood": "ironic",
-        "intro_style": "tight dance-punk hi-hat and bouncy melodic picked electric bassline intro joined by bright staccato Fender Telecaster chords exploding into crunchy indie pop-rock powerchords",
+        "mood": "melodic_indie",
+        "subgenre": "Melodic Spanish Indie Rock, Nostalgic Alternative Rock",
+        "intro_style": "nostalgic reverb-kissed clean electric guitar melody joined by mid-tempo live acoustic drums and crunchy emotional chorus guitars",
     },
     {
-        "bpm": 150,
+        "bpm": 122,
+        "key": "E Minor",
+        "mood": "melodic_indie",
+        "subgenre": "Cinematic Indie Rock, Latin Alternative Ballad-Rock",
+        "intro_style": "moody late-night Jazzmaster guitar chord motif building with steady live tom groove into a huge heartfelt alternative rock chorus",
+    },
+    # post_punk (126-132 BPM) — Interpol / The Strokes / Caramelos oscuros feel
+    {
+        "bpm": 126,
+        "key": "B Minor",
+        "mood": "post_punk",
+        "subgenre": "Post-Punk Revival, Dark Latin Alternative Rock",
+        "intro_style": "driving hypnotic melodic picked electric bassline and angular staccato Telecaster guitar riff intro with tight crisp live rock snare",
+    },
+    {
+        "bpm": 129,
+        "key": "F# Minor",
+        "mood": "post_punk",
+        "subgenre": "Nocturnal Indie Post-Punk, Urban Alternative Rock",
+        "intro_style": "sharp interlocking dual electric guitar post-punk riff intro backed by steady driving live rock drums and deep gritty bass",
+    },
+    {
+        "bpm": 132,
+        "key": "C# Minor",
+        "mood": "post_punk",
+        "subgenre": "Modern Post-Punk Rock, Moody Garage Alternative",
+        "intro_style": "tense pulsing octave bassline and echoing dark indie guitar line exploding into raw emotional overdrive powerchords",
+    },
+    # garage_rock (134-140 BPM) — The Strokes / Weezer / Garage band feel
+    {
+        "bpm": 134,
+        "key": "A Major",
+        "mood": "garage_rock",
+        "subgenre": "Raw Garage Rock, Crunchy Indie Rock",
+        "intro_style": "gritty tube-amp overdriven garage guitar riff and raw live rehearsal-room drum fill bursting into a punchy rebellious rock chorus",
+    },
+    {
+        "bpm": 137,
         "key": "E Major",
-        "mood": "escape",
-        "intro_style": "urgent high-energy Strokes-style dual electric guitar interlocking riff intro with driving live snare groove and thick punchy bassline",
+        "mood": "garage_rock",
+        "subgenre": "Energetic Garage Pop-Rock, Classic Indie Band Rock",
+        "intro_style": "snappy palm-muted Telecaster guitar chugs and crisp dry snare intro opening into bright crunchy guitar chords and catchy rock vocals",
+    },
+    {
+        "bpm": 140,
+        "key": "D Minor",
+        "mood": "garage_rock",
+        "subgenre": "Fierce Garage Rock Revival, Gritty Alternative Rock",
+        "intro_style": "urgent distorted electric guitar bend intro backed by thunderous acoustic rock drums and thick rumbling picked bass",
+    },
+    # alt_punk (142-146 BPM) — Caramelos de Cianuro / Blink / Weezer melodic rock (zero disco!)
+    {
+        "bpm": 142,
+        "key": "A Major",
+        "mood": "alt_punk",
+        "subgenre": "Melodic Alternative Pop-Punk, Fast Indie Rock",
+        "intro_style": "fast melodic electric guitar lead hook and crashing live rock drumbeat opening into high-adrenaline road-trip powerchords",
     },
     {
         "bpm": 144,
-        "key": "D Major",
-        "mood": "seductive",
-        "intro_style": "cool cheeky palm-muted crunchy electric guitar groove and tight dry drumbeat intro building into an anthemic bright garage pop-rock chorus",
-    },
-    {
-        "bpm": 152,
-        "key": "B Minor",
-        "mood": "party",
-        "intro_style": "fast electric nightclub guitar hook with energetic drum fill entrance, driving eighth-note picked bassline, and fiery modern indie pop-punk chorus",
-    },
-    {
-        "bpm": 145,
-        "key": "A Major",
-        "mood": "ironic",
-        "intro_style": "playful Weezer-style crunchy rhythmic guitar riff and crisp snare intro with bouncy bassline and explosive sing-along indie-rock chorus",
-    },
-    {
-        "bpm": 149,
-        "key": "F# Minor",
-        "mood": "seductive",
-        "intro_style": "sharp nocturnal post-punk revival electric guitar melody and tight four-on-the-floor indie drums with punchy bassline",
-    },
-    {
-        "bpm": 147,
         "key": "G Major",
-        "mood": "escape",
-        "intro_style": "bright catchy octave electric guitar riff intro backed by adrenaline-pumping rock drums and driving picked bass",
-    },
-    {
-        "bpm": 151,
-        "key": "E Major",
-        "mood": "party",
-        "intro_style": "energetic staccato overdrive guitar stabs and raw live drumbeat intro bursting into a huge danceable garage pop-rock chorus",
-    },
-    {
-        "bpm": 143,
-        "key": "C# Minor",
-        "mood": "seductive",
-        "intro_style": "slick mischievous indie-rock bassline and crisp syncopated electric guitar riff intro with punchy modern overdrive chorus",
-    },
-    {
-        "bpm": 148,
-        "key": "D Major",
-        "mood": "ironic",
-        "intro_style": "upbeat garage pop-rock guitar hook and tight drum-roll intro with energetic picked bass and infectious party chorus",
+        "mood": "alt_punk",
+        "subgenre": "Upbeat Skate-Indie Rock, Energetic Latin Pop-Punk",
+        "intro_style": "tight palm-muted overdrive guitar intro with snappy live rock snare build erupting into an infectious sing-along band chorus",
     },
     {
         "bpm": 146,
-        "key": "A Major",
-        "mood": "escape",
-        "intro_style": "electric midnight highway guitar riff and driving snappy live rock drums opening into a soaring indie pop-punk hook",
+        "key": "E Major",
+        "mood": "alt_punk",
+        "subgenre": "High-Energy Melodic Alt-Rock, Driving Guitar Pop-Punk",
+        "intro_style": "urgent octave electric guitar riff and explosive live drum roll driving straight into a soaring youthful Spanish rock chorus",
     },
 ]
 
 
 def build_beso_de_litio_varied_prompt(title: str, lyrics_text: str = "", song_number: int = 0) -> tuple:
     """
-    Motor 100% Automático de Variación Melódica e Instrumental para BESO DE LITIO:
-    - Mantiene INTOCABLE la chispa de 'Modo Avión' (indie pop-punk / garage pop-rock venezolano,
-      voz joven/limpia/ligeramente nasal con actitud caraqueña, cero rock 80s, cero acento España).
-    - Asigna tonalidad, intro y semilla melódica única para que cada canción tenga su propio riff irrepetible.
+    Motor Automático de Diversidad Rock Real para BESO DE LITIO:
+    - Rota entre 4 sub-estilos reales de rock alternativo en español (116 a 146 BPM):
+      melodic_indie, post_punk, garage_rock y alt_punk.
+    - Elimina por completo el sesgo repetitivo de discoteca / dance-punk / club.
     """
     t_norm = (title or "beso_de_litio").lower().strip()
     l_norm = (lyrics_text or "").lower().strip()
     h_val = int(hashlib.md5(f"bdl::{t_norm}::{l_norm[:160]}".encode("utf-8")).hexdigest()[:8], 16)
 
     combined_low = f"{t_norm} {l_norm}"
-    if any(w in combined_low for w in ["novio", "ladilla", "resaca", "domingo", "lentes", "santa", "boda"]):
-        target_mood = "ironic"
-    elif any(w in combined_low for w in ["taxi", "autopista", "escapar", "callejón", "callejon", "cuatro", "correr"]):
-        target_mood = "escape"
-    elif any(w in combined_low for w in ["beso", "litio", "vip", "espejo", "tentación", "tentacion", "prohibido"]):
-        target_mood = "seductive"
+    if any(w in combined_low for w in ["café", "cafe", "lluvia", "ventana", "nubes", "azotea", "verano", "nostalgia", "recuerdo", "octubre"]):
+        target_mood = "melodic_indie"
+    elif any(w in combined_low for w in ["pared", "fantasma", "tren", "sombra", "estación", "estacion", "despedida", "solo", "vacío", "vacio", "cicatriz"]):
+        target_mood = "post_punk"
+    elif any(w in combined_low for w in ["garaje", "lunes", "ruido", "oficina", "jefe", "rutina", "amplificador", "ensayo", "batería", "bateria"]):
+        target_mood = "garage_rock"
+    elif any(w in combined_low for w in ["autopista", "mapa", "carretera", "notificaciones", "pantalla", "frenar", "correr", "escapar"]):
+        target_mood = "alt_punk"
     else:
-        target_mood = "party"
+        target_mood = ["melodic_indie", "post_punk", "garage_rock", "alt_punk"][(h_val + int(song_number or 0)) % 4]
 
     mood_candidates = [v for v in BESO_DE_LITIO_ARRANGEMENT_VARIATIONS if v["mood"] == target_mood] or BESO_DE_LITIO_ARRANGEMENT_VARIATIONS
 
@@ -297,10 +315,11 @@ def build_beso_de_litio_varied_prompt(title: str, lyrics_text: str = "", song_nu
 
     var = filtered[(h_val + int(song_number or 0)) % len(filtered)]
     prompt = (
-        f"2002 Energetic Indie Pop-Punk, Upbeat Garage Pop-Rock, Dance-Punk Revival, {var['bpm']} BPM, {var['key']}, "
+        f"{var['subgenre']}, {var['bpm']} BPM, {var['key']}, "
         f"{var['intro_style']}, "
-        "youthful slightly nasal charismatic male indie-rock vocalist singing in Venezuelan South American Spanish with fast rhythmic snappy phrasing, playful sarcastic preppy Caracas swagger, "
-        "tight punchy vocal delivery with zero slow ballad notes, zero 80s rock, zero raspy screaming, electric party nightlife spark, infectious gang-vocal hook in chorus"
+        "youthful charismatic male Latin indie-rock vocalist singing in natural Venezuelan South American Spanish with emotional melodic phrasing, "
+        "authentic live rock band production with warm analog guitars and real acoustic drums, "
+        "zero disco, zero EDM, zero dance-pop club beats, zero four-on-the-floor synth, zero 80s hair metal, zero raspy screaming"
     )
     song_seed = (h_val % 89999) + 1000
     return prompt, var["bpm"], var["key"], song_seed
@@ -969,10 +988,10 @@ class RhythmAndSoundEngine:
 
         if self.is_beso_de_litio or lyrics_data.get("is_beso_de_litio"):
             self.is_beso_de_litio = True
-            profile["bpm"] = lyrics_data.get("bpm", 148)
-            profile["tuning"] = lyrics_data.get("key", "A Major")
+            profile["bpm"] = lyrics_data.get("bpm", 128)
+            profile["tuning"] = lyrics_data.get("key", "B Minor")
             profile["style_prompt"] = BESO_DE_LITIO_MASTER_PROMPT
-            profile["name"] = "Indie Pop-Punk / Garage Rock Caracas (Fórmula Modo Avión)"
+            profile["name"] = "Latin Alternative Indie Rock / Post-Punk / Garage Rock"
             profile["is_acoustic_latin"] = False
             profile["is_beso_de_litio"] = True
         elif self.is_malecon:

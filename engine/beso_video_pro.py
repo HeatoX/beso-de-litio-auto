@@ -54,33 +54,33 @@ _FORBIDDEN_BEACH_RE = re.compile(
 )
 
 ROCK_PEXELS_FALLBACK_QUERIES = [
-    "electric guitar stage red lights",
-    "indie rock concert crowd night",
-    "neon city street rain night",
+    "electric guitar player studio dark",
+    "indie rock band rehearsal garage",
+    "rainy city street lights evening",
     "drummer playing dark stage spotlight",
-    "night driving highway city lights",
-    "rock band live performance smoke",
-    "moody neon bar night reflections",
-    "young couple neon street midnight",
+    "highway road trip dusk sunset",
+    "rock concert crowd silhouette stage",
+    "rain drops apartment window moody",
+    "walking alone city streetlights night",
     "vinyl record player dark moody",
-    "city rooftop skyline night lights",
-    "microphone concert stage dark haze",
-    "leather jacket walking night street",
+    "rooftop skyline sunset silhouette",
+    "train station platform rain evening",
+    "guitar amplifier cables music studio",
 ]
 
 ROCK_ENVIRONMENTS_16_9 = [
-    "underground indie rock club stage bathed in crimson red spotlights and atmospheric haze",
-    "vintage Telecaster electric guitar leaning against a glowing Marshall tube amplifier in a dark studio",
-    "late-night urban avenue with wet asphalt reflecting neon red and electric blue bar signs",
-    "indie rock concert crowd jumping with hands in the air under dramatic stage strobes",
-    "moody neon cocktail bar at 2 AM with crimson lighting, glass reflections and rock vinyl records",
-    "rooftop terrace overlooking a glowing night city skyline with moody 35mm film grain",
-    "drummer silhouette exploding behind cymbals with backlit crimson spotlights and smoke",
-    "night highway driving through neon city tunnels at 4 AM with dramatic red tail-light trails",
-    "backstage dressing room mirror framed with warm tungsten bulbs and electric guitar cases",
-    "rainy urban street outside a legendary rock venue with glowing marquee lights at midnight",
-    "close-up of distorted electric guitar strings vibrating under electric blue and crimson stage lights",
-    "young rebellious couple in leather jackets laughing under neon signs on a midnight street",
+    "garage rehearsal studio with vintage Telecaster guitars, glowing tube amplifiers and moody warm shadows",
+    "rainy apartment window overlooking blurred city lights at dusk with atmospheric 35mm film grain",
+    "open highway road trip at twilight with glowing headlights stretching into distant mountains",
+    "indie rock concert stage bathed in moody blue and crimson spotlights with dramatic haze",
+    "quiet train station platform in autumn rain reflecting golden streetlights on wet concrete",
+    "rooftop terrace overlooking a glowing city skyline at golden hour transitioning to dusk",
+    "drummer silhouette exploding behind cymbals with backlit spotlights and drifting stage smoke",
+    "solitary figure walking slowly under empty city streetlights after midnight rain",
+    "close-up of electric guitar strings and vintage pedalboard glowing softly in a dim studio",
+    "rainy urban avenue with wet asphalt reflecting theater marquee lights and passing cars",
+    "moody vintage vinyl turntable spinning under a single warm tungsten desk lamp",
+    "friends sitting on a city rooftop with acoustic and electric guitars watching twilight clouds",
 ]
 
 SHORT_HOOKS_ES = [
@@ -147,13 +147,13 @@ def _build_lyric_pexels_queries(title: str, theme: str, lyrics: str, num_scenes:
                 http_options=types.HttpOptions(api_version="v1beta", timeout=25_000),
             )
             prompt = (
-                f"You are a music video footage supervisor for the Spanish indie-rock / post-punk band 'Beso de Litio' "
-                f"(nocturnal urban nightlife, neon crimson & electric blue mood, dramatic emotional storytelling).\n"
+                f"You are a music video footage supervisor for the Spanish alternative indie-rock band 'Beso de Litio' "
+                f"(cinematic urban storytelling, rain, rooftops, highways, rehearsal studios, live guitars — NOT repetitive nightclubs).\n"
                 f"Song Title: '{title}'\nTheme: '{theme}'\nLyrics:\n{lyrics[:1600]}\n\n"
                 f"Return ONLY a JSON array of exactly {num_scenes} short English Pexels stock video search queries (3 to 5 words each) "
                 f"matching the progression and emotion of the lyrics from start to finish. "
-                f"STRICTLY FORBIDDEN: beaches, palms, tropical scenes, ocean, sea, surf, sand, sunny daylight, coffee, hammocks, boats, islands. "
-                f"Every query must be visual, filmable stock footage fitting a nocturnal indie-rock music video."
+                f"STRICTLY FORBIDDEN: beaches, palms, tropical scenes, ocean, sea, surf, sand, hammocks, boats, islands, VIP nightclubs, cocktail party dancing, disco balls. "
+                f"Every query must be visual, filmable stock footage fitting an authentic indie-rock music video."
             )
             for model_id in ("gemini-flash-lite-latest", "gemini-flash-latest"):
                 try:
