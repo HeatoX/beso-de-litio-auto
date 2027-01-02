@@ -11,7 +11,7 @@
     "Resaca de Domingo": 3,
     "Taxi a las Cuatro": 2,
     "No Te Hagas La Santa": 2,
-    "Diez Minutos en el VIP": 1
+    "Diez Minutos en el VIP": 2
   },
   "published_song_urls": {
     "Lentes Oscuros en la Disco": "https://youtu.be/QxVXZbuL6Co",
@@ -105,6 +105,12 @@
       "mode": "short",
       "title": "Diez Minutos en el VIP",
       "youtube": "https://youtube.com/shorts/O2kkL3428LY"
+    },
+    {
+      "date": "2027-01-02T21:04:36",
+      "mode": "short",
+      "title": "Diez Minutos en el VIP",
+      "youtube": "https://youtube.com/shorts/Q1FlbF1srCI"
     }
   ]
 }
